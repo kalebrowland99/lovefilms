@@ -1200,6 +1200,80 @@ export const NOTES: LeadNotes[] = [
       'documentary and very natural, not overly posed, with candid shots and raw moments',
     inspoYoutubeId: 'NXG7Rq5cIrQ',
   },
+  {
+    slug: 'sarah-notes',
+    coupleTitle: 'Sarah Graber',
+    hostFirstName: 'Alanna',
+    callDateLabel: 'Saturday, November 28',
+    heroLine:
+      'Everything from our call, in one place. Your day, your package, your bonuses, and the answers to the questions couples ask us most, plus recent work from the photographers and videographers on your local team.',
+    dayFacts: [
+      { label: 'Your date', value: 'Saturday, August 28, 2027' },
+      {
+        label: 'Ceremony',
+        value: 'Outdoors by the river at Bearsville Theater',
+      },
+      {
+        label: 'Reception',
+        value: 'Indoors at Bearsville Theater, at the same venue as your ceremony',
+      },
+      { label: 'Guests', value: 'Around 180' },
+      { label: 'Coverage', value: '8 hours, photography and videography' },
+      {
+        label: 'Your style',
+        value:
+          'Authentic and natural, not forced or posed, focused on genuine moments, having fun, and celebrating your relationship',
+      },
+      {
+        label: 'First look',
+        value: 'No first look, your first look is walking down the aisle',
+      },
+      { label: 'Vows', value: 'Writing your own, shared during your ceremony' },
+      {
+        label: 'Traditions',
+        value: 'A traditional Jewish wedding, with a ketubah signing in the morning',
+      },
+    ],
+    packageName: 'Halo Essential',
+    packageIntro:
+      'The package you were leaning toward with Alanna. Eight hours with your photo and video team, a highlight film, and content creation included, with your edited speeches film and all of your raw footage added in for you.',
+    packageFacts: [
+      '8 hours of photography and videography coverage',
+      '500 plus edited photos',
+      'Cinematic highlight film, 5 minutes or longer',
+      'Full ceremony film',
+      'Edited speeches film, added in for you',
+      'All of your raw video footage included, yours to keep',
+      'Content creation included',
+      'Preview gallery within one week of your wedding',
+    ],
+    bonuses: [
+      'Free 50 vintage film-style photo edits',
+      'Complimentary drone coverage',
+    ],
+    bonusDeadlineISO: '2026-11-30T11:30:00-06:00',
+    areaLabel: 'Woodstock',
+    weddingDateLabel: 'August 28, 2027',
+    films: [
+      {
+        couple: 'Nelly & Jeremiah',
+        note: 'Garden ceremony, draped reception hall, and a sparkler finish.',
+        driveId: '1X3-8OmVdMGG-AAzVnapd2IhE8lokXFeB',
+        thumb: '/notes/shared/film-nelly.jpg',
+      },
+      {
+        couple: 'Rebecca & David',
+        note: 'A colorful garden wedding at a white manor house.',
+        driveId: '1UiYb1t-FMJlyc5J8Ib7jffmWcbTFfQBb',
+        thumb: '/notes/shared/film-rebecca.jpg',
+      },
+    ],
+    dayPhotos: ['/notes/sarah/venue-1.jpg', '/notes/sarah/venue-2.jpg'],
+    photoCredit: 'Your ceremony and reception venue, Bearsville Theater in Woodstock.',
+    inspoMention:
+      'authentic and natural, not forced or posed, focused on genuine moments',
+    inspoYoutubeId: 'NXG7Rq5cIrQ',
+  },
 ];
 
 export function notesBySlug(slug: string): LeadNotes | undefined {
