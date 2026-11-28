@@ -1274,6 +1274,73 @@ export const NOTES: LeadNotes[] = [
       'authentic and natural, not forced or posed, focused on genuine moments',
     inspoYoutubeId: 'NXG7Rq5cIrQ',
   },
+  {
+    slug: 'barbara-notes',
+    coupleTitle: 'Trey & Geri',
+    hostFirstName: 'Alanna',
+    callDateLabel: 'Saturday, November 28',
+    heroLine:
+      'Everything from our call, in one place. Your day, your package, your bonuses, and the answers to the questions couples ask us most, plus recent work from the photographers and videographers on your local team.',
+    dayFacts: [
+      { label: 'Your date', value: 'Saturday, February 6, 2027' },
+      {
+        label: 'Ceremony',
+        value: 'Falling River Baptist Church in Brookneal, Virginia, with getting ready at the church',
+      },
+      {
+        label: 'Reception',
+        value: 'Southern Granary in Altavista, Virginia, about 30 minutes from your ceremony',
+      },
+      { label: 'Guests', value: 'No more than 150, invitations still to go out' },
+      { label: 'Coverage', value: '10 hours, photography and videography' },
+      {
+        label: 'Your style',
+        value: 'Natural and relaxed, not overly posed, with clear guidance for portraits and family photos',
+      },
+      {
+        label: 'First look',
+        value: 'Still being considered, not decided yet',
+      },
+    ],
+    packageName: 'Halo Signature',
+    packageIntro:
+      'The package you selected with Alanna. Ten full hours with your photo and video team, and a longer cinematic film to relive it.',
+    packageFacts: [
+      '10 hours of photography and videography coverage',
+      '700 plus edited photos',
+      'Cinematic highlight film, 7 minutes or longer',
+      'Full ceremony film and edited speeches',
+      'All of your raw video footage included, yours to keep',
+      'Content creation included',
+      'Preview gallery within 72 hours of your wedding',
+      'Designed album upgrade available for $100',
+    ],
+    bonuses: [
+      'Free Vintage Super 8 highlight film bonus edit ($350 value)',
+      'Free +2 minutes added to your highlight film ($350 value)',
+      'Free 50 vintage film-style photo edits ($250 value)',
+      'Complimentary drone coverage',
+    ],
+    bonusDeadlineISO: '2026-11-30T15:15:00-06:00',
+    areaLabel: 'Altavista',
+    weddingDateLabel: 'February 6, 2027',
+    films: [
+      {
+        couple: 'Nelly & Jeremiah',
+        note: 'Garden ceremony, draped reception hall, and a sparkler finish.',
+        driveId: '1X3-8OmVdMGG-AAzVnapd2IhE8lokXFeB',
+        thumb: '/notes/shared/film-nelly.jpg',
+      },
+      {
+        couple: 'Rebecca & David',
+        note: 'A colorful garden wedding at a white manor house.',
+        driveId: '1UiYb1t-FMJlyc5J8Ib7jffmWcbTFfQBb',
+        thumb: '/notes/shared/film-rebecca.jpg',
+      },
+    ],
+    dayPhotos: ['/notes/barbara/venue-1.jpg', '/notes/barbara/venue-2.jpg'],
+    photoCredit: 'Your reception venue, Southern Granary in Altavista.',
+  },
 ];
 
 export function notesBySlug(slug: string): LeadNotes | undefined {
