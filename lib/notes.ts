@@ -1405,6 +1405,73 @@ export const NOTES: LeadNotes[] = [
       'pretty laid back, not huge on posed photos, and capturing the energy of the day',
     inspoYoutubeId: 'NXG7Rq5cIrQ',
   },
+  {
+    slug: 'kadeeja-notes',
+    coupleTitle: 'Kadeeja Warrad',
+    hostFirstName: 'Alanna',
+    callDateLabel: 'Sunday, November 29',
+    heroLine:
+      'Everything from our call, in one place. Your day, your package, your bonuses, and the answers to the questions couples ask us most, plus recent work from the photographers and videographers on your local team.',
+    dayFacts: [
+      { label: 'Your date', value: 'Sunday, April 25, 2027' },
+      {
+        label: 'Your venue',
+        value:
+          'Fox Run, on a golf course. No separate ceremony, just one big Palestinian wedding celebration',
+      },
+      {
+        label: 'Getting ready',
+        value: 'At your house, with your family, about 35 minutes from the venue',
+      },
+      { label: 'Guests', value: 'Around 150' },
+      {
+        label: 'Coverage',
+        value: '10 hours of photography and videography, the coverage you asked about on our call',
+      },
+      {
+        label: 'Your style',
+        value: 'A little mix of everything, energetic dancing, natural and not overly posed',
+      },
+      {
+        label: 'Your day',
+        value:
+          'Your party runs 6 to 11 in the evening, with time set aside at the end for guests to come up on stage and take pictures with you both',
+      },
+    ],
+    packageName: 'Halo Essential',
+    packageIntro:
+      'The package you and Alanna went through together on the call. Eight hours with your photo and video team, a highlight film, and content creation included.',
+    packageFacts: [
+      '8 hours of photography and videography coverage',
+      '500 plus professionally edited photos',
+      'Cinematic highlight film, 5 minutes or longer',
+      'Content creation included',
+      'Preview gallery, with your full gallery within one week',
+    ],
+    bonuses: ['Free 50 vintage film-style photo edits'],
+    bonusDeadlineISO: '2026-12-01T14:30:00-06:00',
+    areaLabel: 'St. Louis',
+    weddingDateLabel: 'April 25, 2027',
+    films: [
+      {
+        couple: 'Nelly & Jeremiah',
+        note: 'Garden ceremony, draped reception hall, and a sparkler finish.',
+        driveId: '1X3-8OmVdMGG-AAzVnapd2IhE8lokXFeB',
+        thumb: '/notes/shared/film-nelly.jpg',
+      },
+      {
+        couple: 'Rebecca & David',
+        note: 'A colorful garden wedding at a white manor house.',
+        driveId: '1UiYb1t-FMJlyc5J8Ib7jffmWcbTFfQBb',
+        thumb: '/notes/shared/film-rebecca.jpg',
+      },
+    ],
+    dayPhotos: [],
+    photoCredit: '',
+    inspoMention:
+      'a little mix of everything, with energetic dancing and natural, not overly posed moments',
+    inspoYoutubeId: 'NXG7Rq5cIrQ',
+  },
 ];
 
 export function notesBySlug(slug: string): LeadNotes | undefined {
