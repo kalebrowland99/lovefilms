@@ -1341,6 +1341,70 @@ export const NOTES: LeadNotes[] = [
     dayPhotos: ['/notes/barbara/venue-1.jpg', '/notes/barbara/venue-2.jpg'],
     photoCredit: 'Your reception venue, Southern Granary in Altavista.',
   },
+  {
+    slug: 'lexi-notes',
+    coupleTitle: 'Lexi & Jared',
+    hostFirstName: 'Alanna',
+    callDateLabel: 'Sunday, November 29',
+    heroLine:
+      'Everything from our call, in one place. Your day, your package, your bonuses, and the answers to the questions couples ask us most, plus recent work from the photographers and videographers on your local team.',
+    dayFacts: [
+      { label: 'Your date', value: 'Friday, October 1, 2027' },
+      {
+        label: 'Ceremony',
+        value: 'At The Wilshire Reserve in Lockbourne, Ohio, with getting ready there too',
+      },
+      {
+        label: 'Reception',
+        value: 'At The Wilshire Reserve, a mix of indoors and outdoors depending on the weather',
+      },
+      { label: 'Coverage', value: '9 to 10 hours, photography and videography' },
+      {
+        label: 'Your style',
+        value: 'Laid back and natural, not huge on posed photos, focused on capturing the energy of the day',
+      },
+      {
+        label: 'First look',
+        value: 'Leaning toward a first look or first touch, with your vows shared then',
+      },
+      {
+        label: 'Your day',
+        value: 'A last dance and a send off to close the night, plus photos with the family car that his dad and grandpa worked on',
+      },
+    ],
+    packageName: 'Halo Essential',
+    packageIntro:
+      'The package you selected with Alanna. Eight hours with your photo and video team, with content creation included, and extra hours available to add later if you want them.',
+    packageFacts: [
+      '8 hours of photography and videography coverage',
+      'Cinematic highlight film, 5 minutes or longer',
+      'Full ceremony film',
+      'Content creation included',
+    ],
+    bonuses: ['Free 50 vintage film-style photo edits'],
+    bonusDeadlineISO: '2026-12-01T13:45:00-06:00',
+    areaLabel: 'Lockbourne',
+    weddingDateLabel: 'October 1, 2027',
+    films: [
+      {
+        couple: 'Nelly & Jeremiah',
+        note: 'Garden ceremony, draped reception hall, and a sparkler finish.',
+        driveId: '1X3-8OmVdMGG-AAzVnapd2IhE8lokXFeB',
+        thumb: '/notes/shared/film-nelly.jpg',
+      },
+      {
+        couple: 'Rebecca & David',
+        note: 'A colorful garden wedding at a white manor house.',
+        driveId: '1UiYb1t-FMJlyc5J8Ib7jffmWcbTFfQBb',
+        thumb: '/notes/shared/film-rebecca.jpg',
+      },
+    ],
+    dayPhotos: [],
+    photoCredit: '',
+    inspoMention:
+      'pretty laid back, not huge on posed photos, and capturing the energy of the day',
+    inspoYoutubeId: 'NXG7Rq5cIrQ',
+  },
 ];
 
 export function notesBySlug(slug: string): LeadNotes | undefined {
