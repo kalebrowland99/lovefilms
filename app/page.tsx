@@ -17,7 +17,7 @@ import { LoveNotes } from '@/components/blocks/love-notes';
 import { GoogleReviews } from '@/components/blocks/google-reviews';
 import { InstagramScrollDemo } from '@/components/blocks/instagram-scroll-demo';
 import { BookingSection } from '@/components/blocks/booking-section';
-import { FaqSection } from '@/components/blocks/faq-section';
+import { StorySection } from '@/components/blocks/story-section';
 import { Footer } from '@/components/ui/footer';
 import { useLocationCopy } from '@/components/visitor-location-provider';
 
@@ -70,7 +70,7 @@ export default function Home() {
 
       <ShowitCanvas blocks={HOME_GALLERY_BLOCKS} />
 
-      <FaqSection />
+      <StorySection />
 
       <Footer />
     </>
