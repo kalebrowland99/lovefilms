@@ -16,10 +16,7 @@ const DOCS = [
       ['Insurance carrier', 'Allmerica Financial Benefit Insurance Company'],
       ['Broker', 'Arthur J. Gallagher & Co.'],
       ['Policy effective', 'September 17, 2026'],
-      [
-        'Named insured',
-        'Issued under our legal name at the time, Your Love Films LLC — the same company, renamed The Love Team LLC in November 2026 (see below)',
-      ],
+      ['Named insured', 'The Love Team LLC'],
     ],
     link: { href: '/docs/insurance-coverage-authorization.pdf', label: 'View coverage authorization (PDF)' },
     note: 'Need a certificate of insurance for your venue? We will have one sent to them directly — just ask.',
@@ -29,7 +26,7 @@ const DOCS = [
     rows: [
       ['Legal name', 'The Love Team LLC'],
       ['Registered with', 'Tennessee Secretary of State'],
-      ['Articles of Amendment filed', 'November 17, 2026 — name change from Your Love Films LLC'],
+      ['Articles of Amendment filed', 'November 17, 2026'],
     ],
     link: { href: '/docs/tn-articles-of-amendment.pdf', label: 'View Articles of Amendment (PDF)' },
     note: null,
