@@ -38,6 +38,12 @@ export function Header() {
             >
               Portfolio
             </Link>
+            <Link
+              href="/business-documents"
+              className="hidden md:inline-flex items-center px-5 py-2.5 border border-neutral-300 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-white rounded-full font-medium text-sm text-neutral-800 dark:text-neutral-200 transition-all"
+            >
+              Business Docs
+            </Link>
             <a
               href="#booking"
               className="hidden md:flex items-center gap-2 px-6 py-2.5 bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 dark:text-black text-white rounded-full font-medium text-sm hover:shadow-lg transition-all"
@@ -74,6 +80,13 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Portfolio
+              </Link>
+              <Link
+                href="/business-documents"
+                className="flex items-center justify-center px-6 py-2.5 border border-neutral-300 dark:border-neutral-700 rounded-full font-medium text-sm text-neutral-800 dark:text-neutral-200"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Business Docs
               </Link>
               <a
                 href="#booking"

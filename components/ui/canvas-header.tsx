@@ -15,6 +15,7 @@ const LINKS = [
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Experience', href: '/experience' },
   { label: 'Google Reviews', href: GOOGLE_REVIEWS_URL },
+  { label: 'Business Docs', href: '/business-documents' },
 ];
 
 /** Scrolls to the booking section, or opens Calendly on pages without one. */
@@ -48,6 +49,9 @@ export function CanvasHeader() {
             </Link>
             <Link href="/portfolio" className="hover:text-white transition-colors">
               Portfolio
+            </Link>
+            <Link href="/business-documents" className="hover:text-white transition-colors">
+              Business Docs
             </Link>
           </div>
 
