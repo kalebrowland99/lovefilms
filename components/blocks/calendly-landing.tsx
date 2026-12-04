@@ -278,8 +278,7 @@ function WhoWeAre() {
       </p>
       <p className="mt-2 whitespace-nowrap font-sans text-[clamp(12px,3.2vw,14px)] leading-none text-neutral-800">
         <Word index={11} hold>10+</Word> <Word index={12} hold>years</Word> <Word index={13} hold>of</Word>{' '}
-        <Word index={14} hold>experience,</Word> <Word index={15} hold>team</Word> <Word index={16} hold>of</Word>{' '}
-        <Word index={17} hold>7</Word> <Word index={18} hold>people.</Word>
+        <Word index={14} hold>experience.</Word>
       </p>
       <Image
         src="/instagram-theloveteam.jpg"

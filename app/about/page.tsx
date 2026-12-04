@@ -50,6 +50,11 @@ export default async function AboutPage() {
                 Pick a time below. We take on a limited number of weddings each
                 year, and dates book on a first-come basis.
               </p>
+              <p className="mt-4 text-sm md:text-base text-[#070707]/60">
+                The Love Team operates only as theloveteams.com and as
+                @theloveteam on Instagram. We are not associated with Your
+                Love Films or yourlovefilms.com.
+              </p>
               <p className="mt-4 text-base md:text-lg text-[#070707]/75">
                 Prefer email? Reach us at{' '}
                 <a

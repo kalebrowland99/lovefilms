@@ -50,30 +50,13 @@ export default function ContactPage() {
         <div className="max-w-4xl mx-auto">
           <div className="bg-[#d9d4c8] rounded-2xl p-6 md:p-12 mb-8">
             <h2 className="text-2xl md:text-4xl font-serif font-normal text-center mb-4 md:mb-6 text-neutral-800 leading-tight">
-              A Rare Wedding Photography & Videography Opportunity for 2026–2027 Couples!
+              Wedding Photography & Videography for 2026–2027 Couples
             </h2>
 
-            <p className="text-base md:text-lg font-serif text-neutral-800 mb-4 md:mb-6">
-              For a very limited time, only 3 newly engaged couples planning 2026 or 2027 weddings can receive:
-            </p>
-
-            <div className="space-y-3 md:space-y-4 mb-6 md:mb-8">
-              <div className="flex items-start gap-2 md:gap-3">
-                <span className="text-xl md:text-2xl font-serif flex-shrink-0">✓</span>
-                <p className="text-base md:text-lg font-serif text-neutral-800">
-                  $1,000 off our most popular wedding photography & videography collection
-                </p>
-              </div>
-              <div className="flex items-start gap-2 md:gap-3">
-                <span className="text-xl md:text-2xl font-serif flex-shrink-0">✓</span>
-                <p className="text-base md:text-lg font-serif text-neutral-800">
-                  A complimentary engagement session when you book
-                </p>
-              </div>
-            </div>
-
-            <p className="text-base md:text-lg font-serif font-normal text-neutral-800 text-center">
-              Once these 3 spots are claimed, this offer will not be extended.
+            <p className="text-base md:text-lg font-serif text-neutral-800 text-center">
+              One team for your photography, your film, and your content — and
+              travel is covered, so the price we agree on is the price your
+              day costs.
             </p>
           </div>
 
@@ -81,7 +64,7 @@ export default function ContactPage() {
             variant="contact"
             className="mb-6 md:mb-8"
             title="Book a quick call"
-            description="Pick a time below to check availability and claim one of the 3 spots."
+            description="Pick a time below to check availability for your date."
           />
 
           <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-[#E8DED2] p-6 md:p-12 mb-6 md:mb-8">
@@ -90,7 +73,7 @@ export default function ContactPage() {
             </h3>
 
             <p className="text-base md:text-lg font-serif text-neutral-800 dark:text-neutral-300 mb-4 md:mb-6">
-              This opportunity is designed for couples who:
+              Our couples are the ones who:
             </p>
 
             <div className="space-y-3 md:space-y-4">
@@ -150,13 +133,13 @@ export default function ContactPage() {
               <div className="flex items-start gap-2 md:gap-3">
                 <span className="text-[#8b8370] text-lg md:text-xl font-serif flex-shrink-0">✔</span>
                 <p className="text-base md:text-lg font-serif text-neutral-800 dark:text-neutral-300">
-                  $1,000 off our most popular wedding photography & videography collection
+                  Photography, videography, and content creation from one team
                 </p>
               </div>
               <div className="flex items-start gap-2 md:gap-3">
                 <span className="text-[#8b8370] text-lg md:text-xl font-serif flex-shrink-0">✔</span>
                 <p className="text-base md:text-lg font-serif text-neutral-800 dark:text-neutral-300">
-                  A complimentary engagement session
+                  Travel covered — no surprise fees after you book
                 </p>
               </div>
               <div className="flex items-start gap-2 md:gap-3">
@@ -165,18 +148,12 @@ export default function ContactPage() {
                   A personalized, stress-free experience
                 </p>
               </div>
-              <div className="flex items-start gap-2 md:gap-3">
-                <span className="text-[#8b8370] text-lg md:text-xl font-serif flex-shrink-0">✔</span>
-                <p className="text-base md:text-lg font-serif text-neutral-800 dark:text-neutral-300">
-                  Only 3 couples will receive this offer
-                </p>
-              </div>
             </div>
           </div>
 
           <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-[#E8DED2] p-6 md:p-12 mb-6 md:mb-8">
             <h3 className="text-xl md:text-3xl font-serif font-normal text-center mb-4 md:mb-8 text-neutral-800 dark:text-neutral-100">
-              How to Claim One of the 3 Spots?
+              How It Works
             </h3>
 
             <div className="space-y-3 md:space-y-4">
@@ -197,16 +174,6 @@ export default function ContactPage() {
                 </p>
               </div>
             </div>
-          </div>
-
-          <div className="bg-[#d9d4c8] border-2 border-[#8b8370] rounded-2xl p-6 md:p-12 mb-6 md:mb-8">
-            <h3 className="text-xl md:text-3xl font-serif font-normal text-center mb-4 md:mb-6 text-neutral-800">
-              Important Note
-            </h3>
-
-            <p className="text-base md:text-lg font-serif text-neutral-800 text-center">
-              Dates are filling fast. Once these 3 spots are claimed, this offer ends.
-            </p>
           </div>
 
           <BookingSection
