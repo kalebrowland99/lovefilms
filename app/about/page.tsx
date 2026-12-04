@@ -53,7 +53,8 @@ export default async function AboutPage() {
               <p className="mt-4 text-sm md:text-base text-[#070707]/60">
                 The Love Team operates only as theloveteams.com and as
                 @theloveteam on Instagram. We are not associated with Your
-                Love Films or yourlovefilms.com.
+                Love Films or yourlovefilms.com, or with The Love Team Hair
+                and Makeup.
               </p>
               <p className="mt-4 text-base md:text-lg text-[#070707]/75">
                 Prefer email? Reach us at{' '}
