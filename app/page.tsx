@@ -17,6 +17,7 @@ import { LoveNotes } from '@/components/blocks/love-notes';
 import { GoogleReviews } from '@/components/blocks/google-reviews';
 import { InstagramScrollDemo } from '@/components/blocks/instagram-scroll-demo';
 import { BookingSection } from '@/components/blocks/booking-section';
+import { GuideBand } from '@/components/blocks/guide-band';
 import { Footer } from '@/components/ui/footer';
 import { useLocationCopy } from '@/components/visitor-location-provider';
 
@@ -41,6 +42,7 @@ export default function Home() {
         videoSrc="https://firebasestorage.googleapis.com/v0/b/lovefilms-d618e.firebasestorage.app/o/homevideo.mp4?alt=media&token=fb181071-298c-4743-94fb-1ba8bd778741"
         title={copy.heroTitle}
         subtitle={copy.heroSubtitle}
+        guideCta
       />
 
       <ShowitCanvas blocks={approachBlocks} />
@@ -54,6 +56,8 @@ export default function Home() {
       />
 
       <ShowitCanvas blocks={HOME_OFFERINGS_BLOCKS} />
+
+      <GuideBand />
 
       <LoveNotes />
 

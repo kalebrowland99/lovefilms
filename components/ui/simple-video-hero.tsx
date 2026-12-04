@@ -6,9 +6,10 @@ interface SimpleVideoHeroProps {
   videoSrc: string;
   title?: string;
   subtitle?: string;
+  guideCta?: boolean;
 }
 
-export function SimpleVideoHero({ videoSrc, title, subtitle }: SimpleVideoHeroProps) {
+export function SimpleVideoHero({ videoSrc, title, subtitle, guideCta }: SimpleVideoHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoError, setVideoError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -105,6 +106,14 @@ export function SimpleVideoHero({ videoSrc, title, subtitle }: SimpleVideoHeroPr
           <p className="mt-4 max-w-2xl text-lg md:text-2xl text-white/90">
             {subtitle}
           </p>
+        )}
+        {guideCta && (
+          <a
+            href="/guide"
+            className="mt-8 inline-block rounded-full border border-white/70 px-6 py-3 text-sm text-white transition hover:bg-white hover:text-black md:text-base"
+          >
+            Read our Wedding Experience Guide
+          </a>
         )}
       </div>
 
