@@ -15,15 +15,11 @@ export function middleware(request: NextRequest) {
 
   // The legacy yourlovefilms.com domain is fully detached from The Love Team:
   // it no longer serves this site. A 410 tells search engines to drop the
-  // old pages from their indexes. /call-confirmed stays reachable (Calendly
-  // still redirects some bookings there) but is marked noindex, and /api
-  // routes are outside this matcher so webhooks keep working.
+  // old pages from their indexes. Calendly's confirmation redirect was moved
+  // to theloveteams.com/call-confirmed on Dec 3, 2026, so no page on the old
+  // domain stays live. /api routes are outside this matcher so webhooks keep
+  // working.
   if (LEGACY_HOSTS.has(host)) {
-    if (request.nextUrl.pathname === '/call-confirmed') {
-      const response = NextResponse.next();
-      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-      return response;
-    }
     return new NextResponse('This site is no longer available.', {
       status: 410,
       headers: { 'X-Robots-Tag': 'noindex, nofollow' },
