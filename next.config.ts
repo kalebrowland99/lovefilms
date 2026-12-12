@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        // Anonymous vendor portfolios: never index, even if a crawler
+        // ignores the page metadata or robots.txt.
+        source: '/team-portfolio/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
