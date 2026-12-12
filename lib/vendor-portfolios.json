@@ -629,8 +629,8 @@
    "/team-portfolios/fort-lauderdale-palm-beach-video-1/img-11.jpg",
    "/team-portfolios/fort-lauderdale-palm-beach-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/fort-lauderdale-palm-beach-video-1/film.mp4",
+  "poster": "/team-portfolios/fort-lauderdale-palm-beach-video-1/poster.jpg"
  },
  {
   "code": "fort-lauderdale-palm-beach-video-2",
@@ -1354,8 +1354,8 @@
    "/team-portfolios/new-haven-content-1/img-11.jpg",
    "/team-portfolios/new-haven-content-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/new-haven-content-1/film.mp4",
+  "poster": "/team-portfolios/new-haven-content-1/poster.jpg"
  },
  {
   "code": "new-orleans-photo-1",
@@ -2314,8 +2314,8 @@
    "/team-portfolios/savannah-photo-1/img-09.jpg",
    "/team-portfolios/savannah-photo-1/img-10.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/savannah-photo-1/film.mp4",
+  "poster": "/team-portfolios/savannah-photo-1/poster.jpg"
  },
  {
   "code": "st-louis-photo-1",
@@ -2747,8 +2747,8 @@
    "/team-portfolios/little-rock-photo-video-1/img-11.jpg",
    "/team-portfolios/little-rock-photo-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/little-rock-photo-video-1/film.mp4",
+  "poster": "/team-portfolios/little-rock-photo-video-1/poster.jpg"
  },
  {
   "code": "annapolis-photo-1",
@@ -3042,8 +3042,8 @@
    "/team-portfolios/rochester-photo-video-1/img-11.jpg",
    "/team-portfolios/rochester-photo-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/rochester-photo-video-1/film.mp4",
+  "poster": "/team-portfolios/rochester-photo-video-1/poster.jpg"
  },
  {
   "code": "chattanooga-video-1",
@@ -3201,8 +3201,8 @@
    "/team-portfolios/bismarck-photo-1/img-11.jpg",
    "/team-portfolios/bismarck-photo-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/bismarck-photo-1/film.mp4",
+  "poster": "/team-portfolios/bismarck-photo-1/poster.jpg"
  },
  {
   "code": "tampa-photo-1",
