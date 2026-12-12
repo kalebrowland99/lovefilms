@@ -25,6 +25,12 @@ export type LeadNotes = {
   bonuses: string[];
   bonusDeadlineISO: string;
   areaLabel: string;
+  /**
+   * Optional anonymous area portfolio code (lib/vendor-portfolios.json).
+   * When set and the code resolves, that portfolio's film and photos are
+   * embedded directly on this page in the Portfolios section.
+   */
+  areaPortfolioCode?: string;
   weddingDateLabel: string;
   films: LeadFilm[];
   dayPhotos: string[];
@@ -1253,6 +1259,7 @@ export const NOTES: LeadNotes[] = [
     ],
     bonusDeadlineISO: '2026-11-30T11:30:00-06:00',
     areaLabel: 'Woodstock',
+    areaPortfolioCode: 'hudson-valley-team-1',
     weddingDateLabel: 'August 28, 2027',
     films: [
       {

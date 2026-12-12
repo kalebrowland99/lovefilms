@@ -27,8 +27,8 @@
    "/team-portfolios/asheville-video-1/img-09.jpg",
    "/team-portfolios/asheville-video-1/img-10.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/asheville-video-1/film.mp4",
+  "poster": "/team-portfolios/asheville-video-1/poster.jpg"
  },
  {
   "code": "asheville-photo-1",
@@ -350,8 +350,8 @@
    "/team-portfolios/charleston-content-1/img-11.jpg",
    "/team-portfolios/charleston-content-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/charleston-content-1/film.mp4",
+  "poster": "/team-portfolios/charleston-content-1/poster.jpg"
  },
  {
   "code": "charleston-photo-4",
@@ -606,8 +606,8 @@
    "/team-portfolios/des-moines-video-2/img-11.jpg",
    "/team-portfolios/des-moines-video-2/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/des-moines-video-2/film.mp4",
+  "poster": "/team-portfolios/des-moines-video-2/poster.jpg"
  },
  {
   "code": "fort-lauderdale-palm-beach-video-1",
@@ -817,8 +817,8 @@
    "/team-portfolios/greenville-content-1/img-14.jpg",
    "/team-portfolios/greenville-content-1/img-15.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/greenville-content-1/film.mp4",
+  "poster": "/team-portfolios/greenville-content-1/poster.jpg"
  },
  {
   "code": "gulfport-biloxi-photo-1",
@@ -920,8 +920,8 @@
    "/team-portfolios/hudson-valley-content-1/img-09.jpg",
    "/team-portfolios/hudson-valley-content-1/img-10.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/hudson-valley-content-1/film.mp4",
+  "poster": "/team-portfolios/hudson-valley-content-1/poster.jpg"
  },
  {
   "code": "huntsville-photo-1",
@@ -989,8 +989,8 @@
    "/team-portfolios/jacksonville-content-1/img-11.jpg",
    "/team-portfolios/jacksonville-content-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/jacksonville-content-1/film.mp4",
+  "poster": "/team-portfolios/jacksonville-content-1/poster.jpg"
  },
  {
   "code": "kansas-city-video-1",
@@ -1009,8 +1009,8 @@
    "/team-portfolios/kansas-city-video-1/img-08.jpg",
    "/team-portfolios/kansas-city-video-1/img-09.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/kansas-city-video-1/film.mp4",
+  "poster": "/team-portfolios/kansas-city-video-1/poster.jpg"
  },
  {
   "code": "knoxville-photo-1",
@@ -1052,8 +1052,8 @@
    "/team-portfolios/knoxville-video-1/img-11.jpg",
    "/team-portfolios/knoxville-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/knoxville-video-1/film.mp4",
+  "poster": "/team-portfolios/knoxville-video-1/poster.jpg"
  },
  {
   "code": "lexington-photo-1",
@@ -1075,8 +1075,8 @@
    "/team-portfolios/lexington-photo-1/img-11.jpg",
    "/team-portfolios/lexington-photo-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/lexington-photo-1/film.mp4",
+  "poster": "/team-portfolios/lexington-photo-1/poster.jpg"
  },
  {
   "code": "lexington-photo-2",
@@ -1136,8 +1136,8 @@
    "/team-portfolios/louisville-photo-video-1/img-09.jpg",
    "/team-portfolios/louisville-photo-video-1/img-10.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/louisville-photo-video-1/film.mp4",
+  "poster": "/team-portfolios/louisville-photo-video-1/poster.jpg"
  },
  {
   "code": "louisville-photo-1",
@@ -1311,8 +1311,8 @@
    "/team-portfolios/nashville-photo-video-1/img-11.jpg",
    "/team-portfolios/nashville-photo-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/nashville-photo-video-1/film.mp4",
+  "poster": "/team-portfolios/nashville-photo-video-1/poster.jpg"
  },
  {
   "code": "nashville-photo-5",
@@ -1413,8 +1413,8 @@
    "/team-portfolios/newport-content-1/img-07.jpg",
    "/team-portfolios/newport-content-1/img-08.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/newport-content-1/film.mp4",
+  "poster": "/team-portfolios/newport-content-1/poster.jpg"
  },
  {
   "code": "northwest-arkansas-fayetteville-photo-1",
@@ -1557,8 +1557,8 @@
    "/team-portfolios/philadelphia-video-1/img-09.jpg",
    "/team-portfolios/philadelphia-video-1/img-10.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/philadelphia-video-1/film.mp4",
+  "poster": "/team-portfolios/philadelphia-video-1/poster.jpg"
  },
  {
   "code": "pittsburgh-photo-1",
@@ -1780,8 +1780,8 @@
    "/team-portfolios/salt-lake-city-photo-1/img-07.jpg",
    "/team-portfolios/salt-lake-city-photo-1/img-08.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/salt-lake-city-photo-1/film.mp4",
+  "poster": "/team-portfolios/salt-lake-city-photo-1/poster.jpg"
  },
  {
   "code": "salt-lake-city-photo-2",
@@ -1840,8 +1840,8 @@
    "/team-portfolios/san-antonio-video-1/img-08.jpg",
    "/team-portfolios/san-antonio-video-1/img-09.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/san-antonio-video-1/film.mp4",
+  "poster": "/team-portfolios/san-antonio-video-1/poster.jpg"
  },
  {
   "code": "san-antonio-photo-1",
@@ -1873,8 +1873,8 @@
    "/team-portfolios/seattle-photo-1/img-11.jpg",
    "/team-portfolios/seattle-photo-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/seattle-photo-1/film.mp4",
+  "poster": "/team-portfolios/seattle-photo-1/poster.jpg"
  },
  {
   "code": "sioux-falls-photo-1",
@@ -2019,8 +2019,8 @@
    "/team-portfolios/detroit-photo-1/img-08.jpg",
    "/team-portfolios/detroit-photo-1/img-09.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/detroit-photo-1/film.mp4",
+  "poster": "/team-portfolios/detroit-photo-1/poster.jpg"
  },
  {
   "code": "honolulu-photo-1",
@@ -2110,8 +2110,8 @@
    "/team-portfolios/miami-photo-1/img-11.jpg",
    "/team-portfolios/miami-photo-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/miami-photo-1/film.mp4",
+  "poster": "/team-portfolios/miami-photo-1/poster.jpg"
  },
  {
   "code": "san-francisco-photo-1",
@@ -2205,8 +2205,8 @@
    "/team-portfolios/hartford-photo-video-1/img-10.jpg",
    "/team-portfolios/hartford-photo-video-1/img-11.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/hartford-photo-video-1/film.mp4",
+  "poster": "/team-portfolios/hartford-photo-video-1/poster.jpg"
  },
  {
   "code": "jackson-ms-photo-1",
@@ -2270,8 +2270,8 @@
    "/team-portfolios/reno-photo-2/img-09.jpg",
    "/team-portfolios/reno-photo-2/img-10.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/reno-photo-2/film.mp4",
+  "poster": "/team-portfolios/reno-photo-2/poster.jpg"
  },
  {
   "code": "santa-fe-video-1",
@@ -2293,8 +2293,8 @@
    "/team-portfolios/santa-fe-video-1/img-11.jpg",
    "/team-portfolios/santa-fe-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/santa-fe-video-1/film.mp4",
+  "poster": "/team-portfolios/santa-fe-video-1/poster.jpg"
  },
  {
   "code": "savannah-photo-1",
@@ -2360,8 +2360,8 @@
    "/team-portfolios/raleigh-durham-photo-2/img-11.jpg",
    "/team-portfolios/raleigh-durham-photo-2/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/raleigh-durham-photo-2/film.mp4",
+  "poster": "/team-portfolios/raleigh-durham-photo-2/poster.jpg"
  },
  {
   "code": "orlando-video-1",
@@ -2382,8 +2382,8 @@
    "/team-portfolios/orlando-video-1/img-10.jpg",
    "/team-portfolios/orlando-video-1/img-11.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/orlando-video-1/film.mp4",
+  "poster": "/team-portfolios/orlando-video-1/poster.jpg"
  },
  {
   "code": "albuquerque-video-1",
@@ -2403,8 +2403,8 @@
    "/team-portfolios/albuquerque-video-1/img-09.jpg",
    "/team-portfolios/albuquerque-video-1/img-10.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/albuquerque-video-1/film.mp4",
+  "poster": "/team-portfolios/albuquerque-video-1/poster.jpg"
  },
  {
   "code": "boise-video-1",
@@ -2426,8 +2426,8 @@
    "/team-portfolios/boise-video-1/img-11.jpg",
    "/team-portfolios/boise-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/boise-video-1/film.mp4",
+  "poster": "/team-portfolios/boise-video-1/poster.jpg"
  },
  {
   "code": "boston-photo-1",
@@ -2518,8 +2518,8 @@
    "/team-portfolios/chicago-video-1/img-11.jpg",
    "/team-portfolios/chicago-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/chicago-video-1/film.mp4",
+  "poster": "/team-portfolios/chicago-video-1/poster.jpg"
  },
  {
   "code": "indianapolis-photo-1",
@@ -2540,8 +2540,8 @@
    "/team-portfolios/indianapolis-photo-1/img-10.jpg",
    "/team-portfolios/indianapolis-photo-1/img-11.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/indianapolis-photo-1/film.mp4",
+  "poster": "/team-portfolios/indianapolis-photo-1/poster.jpg"
  },
  {
   "code": "atlanta-photo-1",
@@ -2609,8 +2609,8 @@
    "/team-portfolios/northwest-arkansas-fayetteville-photo-video-1/img-11.jpg",
    "/team-portfolios/northwest-arkansas-fayetteville-photo-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/northwest-arkansas-fayetteville-photo-video-1/film.mp4",
+  "poster": "/team-portfolios/northwest-arkansas-fayetteville-photo-video-1/poster.jpg"
  },
  {
   "code": "maui-photo-1",
@@ -2653,10 +2653,13 @@
    "/team-portfolios/new-york-city-photo-1/img-09.jpg",
    "/team-portfolios/new-york-city-photo-1/img-10.jpg",
    "/team-portfolios/new-york-city-photo-1/img-11.jpg",
-   "/team-portfolios/new-york-city-photo-1/img-12.jpg"
+   "/team-portfolios/new-york-city-photo-1/img-12.jpg",
+   "/team-portfolios/new-york-city-photo-1/img-13.jpg",
+   "/team-portfolios/new-york-city-photo-1/img-14.jpg",
+   "/team-portfolios/new-york-city-photo-1/img-15.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/new-york-city-photo-1/film.mp4",
+  "poster": "/team-portfolios/new-york-city-photo-1/poster.jpg"
  },
  {
   "code": "palm-springs-photo-1",
@@ -2721,8 +2724,8 @@
    "/team-portfolios/lincoln-photo-video-1/img-11.jpg",
    "/team-portfolios/lincoln-photo-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/lincoln-photo-video-1/film.mp4",
+  "poster": "/team-portfolios/lincoln-photo-video-1/poster.jpg"
  },
  {
   "code": "little-rock-photo-video-1",
@@ -2820,7 +2823,20 @@
   "city": "Cheyenne",
   "state": "WY",
   "service": "Photo Only",
-  "images": [],
+  "images": [
+   "/team-portfolios/cheyenne-photo-1/img-01.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-02.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-03.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-04.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-05.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-06.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-07.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-08.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-09.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-10.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-11.jpg",
+   "/team-portfolios/cheyenne-photo-1/img-12.jpg"
+  ],
   "film": null,
   "poster": null
  },
@@ -2936,8 +2952,8 @@
    "/team-portfolios/milwaukee-photo-1/img-11.jpg",
    "/team-portfolios/milwaukee-photo-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/milwaukee-photo-1/film.mp4",
+  "poster": "/team-portfolios/milwaukee-photo-1/poster.jpg"
  },
  {
   "code": "omaha-photo-1",
@@ -2980,8 +2996,8 @@
    "/team-portfolios/pittsburgh-photo-video-1/img-11.jpg",
    "/team-portfolios/pittsburgh-photo-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/pittsburgh-photo-video-1/film.mp4",
+  "poster": "/team-portfolios/pittsburgh-photo-video-1/poster.jpg"
  },
  {
   "code": "wichita-photo-1",
@@ -3049,8 +3065,8 @@
    "/team-portfolios/chattanooga-video-1/img-11.jpg",
    "/team-portfolios/chattanooga-video-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/chattanooga-video-1/film.mp4",
+  "poster": "/team-portfolios/chattanooga-video-1/poster.jpg"
  },
  {
   "code": "traverse-city-photo-1",
@@ -3072,8 +3088,8 @@
    "/team-portfolios/traverse-city-photo-1/img-11.jpg",
    "/team-portfolios/traverse-city-photo-1/img-12.jpg"
   ],
-  "film": null,
-  "poster": null
+  "film": "/team-portfolios/traverse-city-photo-1/film.mp4",
+  "poster": "/team-portfolios/traverse-city-photo-1/poster.jpg"
  },
  {
   "code": "bozeman-photo-1",
@@ -3210,5 +3226,105 @@
   ],
   "film": null,
   "poster": null
+ },
+ {
+  "code": "hudson-valley-photo-1",
+  "label": "Hudson Valley Photography Team 1",
+  "city": "Hudson Valley",
+  "state": "NY",
+  "service": "Photo Only",
+  "images": [
+   "/team-portfolios/hudson-valley-photo-1/img-01.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-02.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-03.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-04.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-05.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-06.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-07.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-08.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-09.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-10.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-11.jpg",
+   "/team-portfolios/hudson-valley-photo-1/img-12.jpg"
+  ],
+  "film": null,
+  "poster": null
+ },
+ {
+  "code": "hudson-valley-photo-video-1",
+  "label": "Hudson Valley Photo + Video Team 1",
+  "city": "Hudson Valley",
+  "state": "NY",
+  "service": "Photo+Video (Both)",
+  "images": [
+   "/team-portfolios/hudson-valley-photo-video-1/img-01.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-02.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-03.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-04.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-05.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-06.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-07.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-08.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-09.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-10.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-11.jpg",
+   "/team-portfolios/hudson-valley-photo-video-1/img-12.jpg"
+  ],
+  "film": null,
+  "poster": null
+ },
+ {
+  "code": "hudson-valley-photo-2",
+  "label": "Hudson Valley Photography Team 2",
+  "city": "Hudson Valley",
+  "state": "NY",
+  "service": "Photo Only",
+  "images": [
+   "/team-portfolios/hudson-valley-photo-2/img-01.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-02.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-03.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-04.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-05.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-06.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-07.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-08.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-09.jpg",
+   "/team-portfolios/hudson-valley-photo-2/img-10.jpg"
+  ],
+  "film": null,
+  "poster": null
+ },
+ {
+  "code": "hudson-valley-team-1",
+  "label": "Hudson Valley Team 1",
+  "city": "Hudson Valley",
+  "state": "NY",
+  "service": "Photo + Video + Content Creation",
+  "images": [
+   "/team-portfolios/hudson-valley-team-1/img-01.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-02.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-03.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-04.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-05.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-06.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-07.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-08.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-09.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-10.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-11.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-12.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-13.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-14.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-15.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-16.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-17.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-18.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-19.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-20.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-21.jpg",
+   "/team-portfolios/hudson-valley-team-1/img-22.jpg"
+  ],
+  "film": "/team-portfolios/hudson-valley-team-1/film.mp4",
+  "poster": "/team-portfolios/hudson-valley-team-1/poster.jpg"
  }
 ]

@@ -4,11 +4,13 @@ import { Footer } from '@/components/ui/footer';
 import { YoutubePreview } from '@/components/ui/youtube-preview';
 import { BonusCountdown } from '@/components/ui/countdown';
 import { DriveFilm } from '@/components/ui/drive-film';
+import { PortfolioEmbed } from '@/components/ui/portfolio-embed';
 import {
   GOOGLE_REVIEWS_URL,
   GOOGLE_REVIEW_QUOTE,
   type LeadNotes,
 } from '@/lib/notes';
+import { portfolioByCode } from '@/lib/vendor-portfolios';
 
 const VINTAGE_EDIT_VIDEO_ID = '-OStKmgf3HM';
 
@@ -46,6 +48,9 @@ function PhotoStrip({ photos, cols }: { photos: string[]; cols: 2 | 3 }) {
 
 export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
   const hasReception = notes.dayFacts.some((f) => f.label === 'Reception');
+  const areaPortfolio = notes.areaPortfolioCode
+    ? portfolioByCode(notes.areaPortfolioCode)
+    : undefined;
 
   return (
     <>
@@ -246,11 +251,19 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
                 {notes.areaLabel}
               </h2>
               <p className="mt-6 mx-auto max-w-2xl text-lg leading-relaxed text-[#070707]/75">
-                Real weddings shot by the team we would match you with for
-                your day.
+                Real weddings shot by your local team, the photographers and
+                videographers who will be there on your day.
               </p>
             </div>
             <div className="mt-12 space-y-14">
+              {areaPortfolio && (
+                <PortfolioEmbed
+                  label={areaPortfolio.label}
+                  images={areaPortfolio.images}
+                  film={areaPortfolio.film}
+                  poster={areaPortfolio.poster}
+                />
+              )}
               {notes.films.map((film) => (
                 <div key={film.driveId}>
                   <DriveFilm
