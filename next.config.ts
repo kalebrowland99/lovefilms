@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // over the 250 MB limit. These routes only read/write JSON under
   // data/, never the portfolio assets, so exclude them from tracing.
   outputFileTracingExcludes: {
+    '/api/**': ['./public/**', './public/**/*'],
+    '/api/**/*': ['./public/**', './public/**/*'],
     '/api/automation-settings': ['./public/**', './public/**/*'],
     '/api/contact': ['./public/**', './public/**/*'],
     '/api/copy-templates': ['./public/**', './public/**/*'],
