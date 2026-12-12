@@ -9,18 +9,18 @@ const nextConfig: NextConfig = {
   // over the 250 MB limit. These routes only read/write JSON under
   // data/, never the portfolio assets, so exclude them from tracing.
   outputFileTracingExcludes: {
-    '/api/automation-settings': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/contact': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/copy-templates': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/cron/follow-ups': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/cron/send-scheduled-emails': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/email-logs': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/email-templates': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/init-manual-templates': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/inquiries': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/manual-enrollment': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/retry-email': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
-    '/api/test-email': ['./public/team-portfolios/**', './public/team-portfolios/**/*'],
+    '/api/automation-settings': ['./public/**', './public/**/*'],
+    '/api/contact': ['./public/**', './public/**/*'],
+    '/api/copy-templates': ['./public/**', './public/**/*'],
+    '/api/cron/follow-ups': ['./public/**', './public/**/*'],
+    '/api/cron/send-scheduled-emails': ['./public/**', './public/**/*'],
+    '/api/email-logs': ['./public/**', './public/**/*'],
+    '/api/email-templates': ['./public/**', './public/**/*'],
+    '/api/init-manual-templates': ['./public/**', './public/**/*'],
+    '/api/inquiries': ['./public/**', './public/**/*'],
+    '/api/manual-enrollment': ['./public/**', './public/**/*'],
+    '/api/retry-email': ['./public/**', './public/**/*'],
+    '/api/test-email': ['./public/**', './public/**/*'],
   },
   async headers() {
     return [
