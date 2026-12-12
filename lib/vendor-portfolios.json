@@ -3326,5 +3326,36 @@
   ],
   "film": "/team-portfolios/hudson-valley-team-1/film.mp4",
   "poster": "/team-portfolios/hudson-valley-team-1/poster.jpg"
+ },
+ {
+  "code": "virginia-team-1",
+  "label": "Virginia Team 1",
+  "city": "Virginia",
+  "state": "VA",
+  "service": "Photo + Video",
+  "images": [
+   "/team-portfolios/virginia-team-1/img-01.jpg",
+   "/team-portfolios/virginia-team-1/img-02.jpg",
+   "/team-portfolios/virginia-team-1/img-03.jpg",
+   "/team-portfolios/virginia-team-1/img-04.jpg",
+   "/team-portfolios/virginia-team-1/img-05.jpg",
+   "/team-portfolios/virginia-team-1/img-06.jpg",
+   "/team-portfolios/virginia-team-1/img-07.jpg",
+   "/team-portfolios/virginia-team-1/img-08.jpg",
+   "/team-portfolios/virginia-team-1/img-09.jpg",
+   "/team-portfolios/virginia-team-1/img-10.jpg",
+   "/team-portfolios/virginia-team-1/img-11.jpg",
+   "/team-portfolios/virginia-team-1/img-12.jpg",
+   "/team-portfolios/virginia-team-1/img-13.jpg",
+   "/team-portfolios/virginia-team-1/img-14.jpg",
+   "/team-portfolios/virginia-team-1/img-15.jpg",
+   "/team-portfolios/virginia-team-1/img-16.jpg",
+   "/team-portfolios/virginia-team-1/img-17.jpg",
+   "/team-portfolios/virginia-team-1/img-18.jpg",
+   "/team-portfolios/virginia-team-1/img-19.jpg",
+   "/team-portfolios/virginia-team-1/img-20.jpg"
+  ],
+  "film": null,
+  "poster": null
  }
 ]

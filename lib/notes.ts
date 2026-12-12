@@ -1330,6 +1330,7 @@ export const NOTES: LeadNotes[] = [
     ],
     bonusDeadlineISO: '2026-11-30T15:15:00-06:00',
     areaLabel: 'Altavista',
+    areaPortfolioCode: 'virginia-team-1',
     weddingDateLabel: 'February 6, 2027',
     films: [
       {
