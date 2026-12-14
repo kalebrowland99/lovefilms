@@ -1,5 +1,5 @@
 export const CALENDLY_BOOKING_URL =
-  'https://calendly.com/d/dv7k-zz2-dqs/love-films-quick-call';
+  'https://calendly.com/d/dv52-zpb-26d/love-team-quick-call';
 
 /** Inline calendar for /calendly. Event details are hidden so the date picker sits in the first screen. */
 export const CALENDLY_INLINE_URL =
