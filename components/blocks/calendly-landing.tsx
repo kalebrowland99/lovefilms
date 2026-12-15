@@ -322,8 +322,8 @@ export function CalendlyLanding({ area }: { area: string }) {
       <Fold title="What's included in the $3500 package?" compact startOpen>
         <div className="mx-auto max-w-3xl px-4 pb-6">
           <Image
-            src="/halo-signature-package.png"
-            alt="$3500 HALO Signature package. $100 to reserve the date. Photography, videography, and content creation coverage, plus bonuses if booked within 48 hours."
+            src="/halo-essential-package.png"
+            alt="$3500 HALO Essential package. $100 to reserve the date. Photography, videography, and content creation coverage, plus a bonus if booked within 48 hours."
             width={1024}
             height={855}
             className="h-auto w-full rounded-2xl border border-[#E8DED2] bg-white"
