@@ -8,10 +8,7 @@ import { ShowitCanvas } from '@/components/blocks/showit-canvas';
 import { CALENDLY_INLINE_URL } from '@/lib/calendly';
 import { PORTFOLIO_BLOCKS } from '@/lib/portfolio-canvas';
 import type { CanvasBlock } from '@/lib/showit-canvas';
-import {
-  BRIDES_ON_A_MISSION_QUOTE,
-  BRIDES_ON_A_MISSION_URL,
-} from '@/lib/press';
+import { WEDDINGVV_TITLE, WEDDINGVV_URL } from '@/lib/press';
 import {
   INSTAGRAM_FOLLOWERS_LABEL,
   INSTAGRAM_HANDLE,
@@ -375,7 +372,7 @@ export function CalendlyLanding({ area }: { area: string }) {
 
       <main className="mx-auto max-w-3xl px-4 py-10 md:py-14">
         <a
-          href={BRIDES_ON_A_MISSION_URL}
+          href={WEDDINGVV_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="group mb-10 flex flex-col rounded-2xl border border-[#E8DED2] bg-white p-5 shadow-sm hover:border-[#8b8370]/40 hover:bg-[#faf9f7] md:p-6"
@@ -384,13 +381,13 @@ export function CalendlyLanding({ area }: { area: string }) {
             As Featured In
           </p>
           <p className="mb-2 font-serif text-xl text-neutral-900 group-hover:text-[#8b8370] md:text-2xl">
-            Brides on a Mission
+            WeddingVV
           </p>
           <p className="font-serif text-sm leading-relaxed text-neutral-600 md:text-base">
-            &ldquo;{BRIDES_ON_A_MISSION_QUOTE}&rdquo;
+            &ldquo;{WEDDINGVV_TITLE}&rdquo;
           </p>
           <span className="mt-4 inline-block font-sans text-sm font-medium text-neutral-800 underline decoration-[#E8DED2] underline-offset-4 group-hover:decoration-[#8b8370]">
-            Read the feature
+            Read the article
           </span>
         </a>
 
