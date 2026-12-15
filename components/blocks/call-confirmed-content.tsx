@@ -130,6 +130,32 @@ export function CallConfirmedContent() {
 
         <section className="mb-12 md:mb-14">
           <h2
+            id="guide"
+            className="text-center text-2xl md:text-3xl font-serif text-neutral-900 mb-6"
+          >
+            <span className="text-[#8b8370]">Before Your Call:</span> Read Our
+            Wedding Experience Guide
+          </h2>
+
+          <div className="rounded-2xl border border-[#E8DED2] bg-white p-5 md:p-8 shadow-sm text-center">
+            <p className="text-base md:text-lg font-sans text-neutral-700 leading-relaxed">
+              Our Wedding Experience Guide answers most of what couples ask
+              us, how we work, what is included, and what to expect from
+              booking to delivery. Give it a quick read before we talk.
+            </p>
+            <a
+              href="https://www.canva.com/design/DAHcucotzzk/iGpHoKVFdt5FxXqfFb-0hA/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center justify-center rounded-full bg-neutral-900 px-6 py-3.5 text-sm md:text-base font-sans font-medium text-white transition-colors hover:bg-[#8b8370]"
+            >
+              Read the Wedding Experience Guide
+            </a>
+          </div>
+        </section>
+
+        <section className="mb-12 md:mb-14">
+          <h2
             id="step-3"
             className="text-center text-2xl md:text-3xl font-serif text-neutral-900 mb-6"
           >
