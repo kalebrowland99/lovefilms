@@ -883,6 +883,29 @@
   "poster": "/team-portfolios/houston-video-1/poster.jpg"
  },
  {
+  "code": "houston-team-1",
+  "label": "Houston Team 1",
+  "city": "Houston",
+  "state": "TX",
+  "service": "Photo + Video + Content Creation",
+  "images": [
+   "/team-portfolios/houston-team-1/img-01.jpg",
+   "/team-portfolios/houston-team-1/img-02.jpg",
+   "/team-portfolios/houston-team-1/img-03.jpg",
+   "/team-portfolios/houston-team-1/img-04.jpg",
+   "/team-portfolios/houston-team-1/img-05.jpg",
+   "/team-portfolios/houston-team-1/img-06.jpg",
+   "/team-portfolios/houston-team-1/img-07.jpg",
+   "/team-portfolios/houston-team-1/img-08.jpg",
+   "/team-portfolios/houston-team-1/img-09.jpg",
+   "/team-portfolios/houston-team-1/img-10.jpg",
+   "/team-portfolios/houston-team-1/img-11.jpg",
+   "/team-portfolios/houston-team-1/img-12.jpg"
+  ],
+  "film": "/team-portfolios/houston-team-1/film.mp4",
+  "poster": "/team-portfolios/houston-team-1/poster.jpg"
+ },
+ {
   "code": "houston-photo-1",
   "label": "Houston Photography Team 1",
   "city": "Houston",
