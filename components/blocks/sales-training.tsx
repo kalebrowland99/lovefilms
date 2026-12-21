@@ -97,7 +97,10 @@ function LessonCard({
 
       {open && (
         <div className="border-t border-[#E8DED2] px-5 py-5">
-          <div className="relative w-full overflow-hidden rounded-xl bg-black" style={{ paddingTop: '56.25%' }}>
+          <div
+            className="relative w-full overflow-hidden bg-black -mx-5 w-[calc(100%+2.5rem)] sm:mx-0 sm:w-full sm:rounded-xl"
+            style={{ paddingTop: '56.25%' }}
+          >
             <iframe
               src={`https://drive.google.com/file/d/${lesson.driveId}/preview`}
               className="absolute inset-0 h-full w-full"
@@ -106,15 +109,24 @@ function LessonCard({
               title={lesson.title}
             />
           </div>
-          <p className="mt-3 text-xs font-sans text-neutral-500">
-            Video not playing?{' '}
+          <a
+            href={lesson.driveViewUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 flex w-full items-center justify-center rounded-full bg-[#8b8370] px-5 py-3 font-sans text-sm text-white sm:inline-flex sm:w-auto"
+          >
+            Watch full screen
+          </a>
+          <p className="mt-3 text-xs font-sans leading-relaxed text-neutral-500">
+            On a phone, tap Watch full screen, then turn your phone sideways. That is the only
+            way the screens in these recordings are big enough to read. Video still not playing?{' '}
             <a
               href={lesson.driveViewUrl}
               target="_blank"
               rel="noreferrer"
               className="underline text-[#8b8370]"
             >
-              open it in Google Drive
+              Open it in Google Drive
             </a>
             .
           </p>
@@ -407,7 +419,9 @@ export function SalesTraining() {
           <p className="mx-auto max-w-2xl font-sans text-base leading-relaxed text-neutral-600">
             {courseLessons.length} short videos, about {totalMinutes} minutes of video, plus one
             short read. Work through them in order, top to bottom. Each video has chapters, the
-            key steps in writing, and the full transcript if you would rather read.
+            key steps in writing, and the full transcript if you would rather read. On a phone,
+            use the Watch full screen button under each video and turn your phone sideways so you
+            can read the screens.
           </p>
           <div className="mx-auto mt-6 max-w-md">
             <div className="flex justify-between text-xs font-sans text-neutral-500">
