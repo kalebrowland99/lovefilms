@@ -22,8 +22,8 @@ const byTitle = (title: string) => lessons.find((l) => l.title === title);
 const MODULES: { name: string; blurb: string; titles: string[]; written?: string }[] = [
   {
     name: 'Start Here',
-    blurb: 'Watch these two first. They show you the whole flow and how a call is run.',
-    titles: ['Visual Flow, Onboarding Overview', 'Script Breakdown 2'],
+    blurb: 'Watch this first. It walks through how a sales call is run, start to finish.',
+    titles: ['Script Breakdown 2'],
   },
   {
     name: 'HoneyBook Essentials',
