@@ -106,8 +106,7 @@ function LessonCard({
             />
           </div>
           <p className="mt-3 text-xs font-sans text-neutral-500">
-            Video not playing? You need to be signed into the Google account that has access to the
-            Sales Instructions folder, or{' '}
+            Video not playing?{' '}
             <a
               href={lesson.driveViewUrl}
               target="_blank"
