@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   // over the 250 MB limit. These routes only read/write JSON under
   // data/, never the portfolio assets, so exclude them from tracing.
   outputFileTracingExcludes: {
+    // The dynamic notes page reads from Firestore. Its media is served separately.
+    '/?notesSlug?': ['./public/**', './public/**/*'],
+    '/\\[notesSlug\\]': ['./public/**', './public/**/*'],
     '/api/**': ['./public/**', './public/**/*'],
     '/api/**/*': ['./public/**', './public/**/*'],
     '/api/automation-settings': ['./public/**', './public/**/*'],
@@ -26,6 +29,28 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        // Keep private recap URLs and their contents out of analytics and session replay.
+        source: '/notes-:token([a-f0-9]{48})',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+          { key: 'Content-Security-Policy', value: [
+            "default-src 'self'",
+            "script-src 'self' 'unsafe-inline'",
+            "connect-src 'self'",
+            "img-src 'self' data: blob:",
+            "style-src 'self' 'unsafe-inline'",
+            "media-src 'self' blob: https://firebasestorage.googleapis.com",
+            "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://drive.google.com",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "frame-ancestors 'none'",
+          ].join('; ') },
+        ],
+      },
       {
         // Anonymous vendor portfolios: never index, even if a crawler
         // ignores the page metadata or robots.txt.
