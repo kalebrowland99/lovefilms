@@ -143,14 +143,16 @@ test('identity confirmation requires the latest direct and unambiguous answer to
   rows.incoming = [answer]
   assert.equal(await check(), true)
   assert.equal(await screen(q, booking, inbox, 'reply', 'ACwrong'), false)
-  for (const text of ['YES!', ' yep ', "That's me.", 'Correct', 'Yes, that’s me!', 'Yes 😊']) {
+  for (const text of ['YES!', ' yep ', "That's me.", 'Correct', 'Yes, that’s me!', 'Yes 😊', 'yessss!', 'Hi! This is Avery', 'Yes this is Avery.', '👍🏼', 'Yep, that’s me!', 'Yes it is!!', 'Hey, yes!', "it's Avery", 'Speaking!', 'Yessir']) {
     rows.incoming = [{ ...answer, text }]
     assert.equal(await check(), true)
   }
-  for (const text of ['Yes?', 'Yes but what does it cost?', 'yes, stop', 'TEZT', 'Not me', 'STOP', 'Maybe', '']) {
+  for (const text of ['Hi!', 'This is somebody else', 'It’s Cameron', '👍 no', 'Yes, wrong number', 'yes please cancel', 'Nope', 'Who is this?', 'Yes?', 'Yes but what does it cost?', 'yes, stop', 'TEZT', 'Not me', 'STOP', 'Maybe', '']) {
     rows.incoming = [{ ...answer, text }]
     assert.equal(await check(), false)
   }
+  rows.incoming = [{...answer, text:'Yes', status:'sent'}]
+  assert.equal(await check(),true)
   for (const changes of [{ phoneNumberId: MAIN }, { from: '+12025550143' }, { status: 'failed' },
     { createdAt: question.createdAt }, { media: [{}] }, { conversationId: 'CNother' }]) {
     rows.incoming = [{ ...answer, ...changes }]
@@ -225,4 +227,36 @@ test('Main is reply-only after a verified delivered legacy intro and exact quest
     change(f.rows)
     assert.equal(await screenLegacy(f.q, legacy, main, 'ACyes', 'Jordan'), false)
   }
+})
+test('when no separate suppression route exists, require carrier approval and a clean workspace-wide history', async () => {
+  const {rows,q,question,answer,intro}=fake()
+  const list=q.list
+  let status=404
+  q.list=async(p,args)=>{
+    if(p==='/opt-outs') throw Object.assign(new Error('Unavailable'),{status})
+    return list(p,args)
+  }
+  q.get=async path=>{
+    assert.equal(path,'/a2p-registration')
+    return {status:'approved',draft:false}
+  }
+  assert.equal(await screen(q,booking,inbox,'intro'),true)
+  rows.incoming=[{...answer,text:'STOP'}]
+  assert.equal(await screen(q,booking,inbox,'intro'),false)
+  rows.outgoing=[question,intro]
+  assert.equal(await screen(q,booking,inbox,'reply',answer.id),false)
+  rows.incoming=[answer]
+  assert.equal(await screen(q,booking,inbox,'reply',answer.id),true)
+  rows.incoming.push({...answer,phoneNumberId:MAIN,text:'unsubscribe'})
+  assert.equal(await screen(q,booking,inbox,'reply',answer.id),false)
+  rows.incoming=[]
+  rows.outgoing=[]
+  q.get=async()=>({status:'pending',draft:false})
+  assert.equal(await screen(q,booking,inbox,'intro'),false)
+  q.get=async()=>({status:'approved',draft:true})
+  assert.equal(await screen(q,booking,inbox,'intro'),false)
+  status=401
+  await assert.rejects(screen(q,booking,inbox,'intro'))
+  status=503
+  await assert.rejects(screen(q,booking,inbox,'intro'))
 })
