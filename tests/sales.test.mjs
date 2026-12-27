@@ -2,7 +2,7 @@ import './fixtures.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { HOSTS, SALES, MAIN } from '../lib/quick-call/config.mjs'
-import { resolveInbox, screen, sms } from '../lib/quick-call/sales.mjs'
+import { resolveInbox, screen, sms, resolveLegacyInbox, screenLegacy, legacyReply } from '../lib/quick-call/sales.mjs'
 
 const [alex, pat] = Object.keys(HOSTS)
 const [pn1, pn2] = SALES
@@ -165,4 +165,64 @@ test('identity confirmation requires the latest direct and unambiguous answer to
   rows.outgoing = [question, intro]
   rows.incoming.push({ ...answer, text: 'Can we reschedule?', id: 'AClater' })
   assert.equal(await check(), false)
+})
+
+const legacy = { ...booking, host: 'original', ownerEmail: owner.email }
+const main = { pn: MAIN, userId: owner.id, first: owner.firstName, number: '+12025550103' }
+const membership = '/phone-numbers/' + MAIN + '/users'
+function legacyFixture() {
+  const { q, rows, intro, question, answer } = fake()
+  rows[membership] = [owner]
+  rows.outgoing = [question, intro].map(m => ({ ...m, phoneNumberId: MAIN, userId: owner.id, from: main.number }))
+  rows.outgoing[1].text = intro.text.replace('This is Alex ', 'This is Jordan ')
+  rows.incoming = [{ ...answer, phoneNumberId: MAIN, to: [main.number] }]
+  return { q, rows }
+}
+
+test('legacy route requires exactly one current Main member with the Calendly owner email', async () => {
+  const { q } = legacyFixture()
+  assert.deepEqual(await resolveLegacyInbox(q, legacy), main)
+  assert.equal(await resolveLegacyInbox(q, { ...legacy, ownerEmail: a.email }), null)
+  for (const change of [
+    r => { r[membership] = [] },
+    r => r[membership].push(p),
+    r => { r[membership] = [{ ...owner, email: p.email }] },
+    r => { r[membership] = [{ ...owner, id: p.id }] },
+    r => r['/users'].push({ ...owner, id: 'USother' }),
+    r => { r['/phone-numbers'][2].disabled = true },
+  ]) {
+    const f = legacyFixture()
+    change(f.rows)
+    assert.equal(await resolveLegacyInbox(f.q, legacy), null)
+    assert.equal(await screenLegacy(f.q, legacy, main, 'ACyes', 'Jordan'), false)
+  }
+})
+
+test('Main is reply-only after a verified delivered legacy intro and exact question', async () => {
+  const { q } = legacyFixture()
+  assert.equal(await screenLegacy(q, legacy, main, 'ACyes', 'Jordan'), true)
+  assert.equal(legacyReply(), sms('reply', booking))
+  assert.equal(await screenLegacy(q, legacy, main, 'ACyes', 'Other'), false)
+  assert.equal(await screenLegacy(q, legacy, main, 'ACother', 'Jordan'), false)
+  assert.equal(await screenLegacy(q, legacy, inbox, 'ACyes', 'Jordan'), false)
+  for (const step of ['intro', 'question', 'reply']) assert.equal(await screen(q, legacy, main, step), false)
+  assert.throws(() => sms('intro', legacy))
+  for (const change of [
+    r => { r.outgoing.pop() },
+    r => { r.outgoing[1].text += ' extra' },
+    r => { r.outgoing[1].status = 'failed' },
+    r => { r.outgoing[0].text = 'Is this someone else?' },
+    r => { r.outgoing[0].phoneNumberId = pn2 },
+    r => { r.outgoing[0].userId = a.id },
+    r => { r.incoming[0].text = 'Yes but how much?' },
+    r => { r.incoming[0].conversationId = 'CNother' },
+    r => { r.incoming[0].to.push(inbox.number) },
+    r => { r.incoming.push({ ...r.incoming[0], id: 'ACother', text: 'Stop' }) },
+    r => { r.outgoing.push({ ...r.outgoing[0], id: 'ACother', text: legacyReply() }) },
+    r => { r['/opt-outs'][0].optedOut = true },
+  ]) {
+    const f = legacyFixture()
+    change(f.rows)
+    assert.equal(await screenLegacy(f.q, legacy, main, 'ACyes', 'Jordan'), false)
+  }
 })

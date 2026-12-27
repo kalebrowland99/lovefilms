@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHmac,randomBytes} from 'node:crypto'
 import {signingKey,seal,open,auth} from '../lib/quick-call/ledger.mjs'
-import {HOSTS,SALES,EVENT,ORG,URL_BOOK,QUO_EVENTS,CAL_EVENTS} from '../lib/quick-call/config.mjs'
+import {HOSTS,SALES,MAIN,EVENT,ORG,URL_BOOK,QUO_EVENTS,CAL_EVENTS} from '../lib/quick-call/config.mjs'
 import {accept} from '../lib/quick-call/events.mjs'
 import {dispatch} from '../lib/quick-call/worker.mjs'
 import {connectCalendly,connectQuo} from '../lib/quick-call/register.mjs'
@@ -84,4 +84,36 @@ test('registration is idempotent and preserves unrelated subscriptions',async()=
  assert.equal(await connectQuo(q,store,async(_,h)=>({pn:SALES[Object.keys(HOSTS).indexOf(h)]})),'waiting-for-signed-test')
  }
  assert.equal(cal.length,1);assert.equal(quo.length,1);assert.deepEqual(cal[0].events,CAL_EVENTS);assert.deepEqual(quo[0].events,QUO_EVENTS)
+})
+test('Main only replies to future inbound answers on two pre-cleared appointments, deduplicating by recipient',async t=>{
+ const {getPublicKey,sealEnvelope}=await import('../lib/quick-call/pages.mjs')
+ process.env.QUICK_CALL_EDGE_ID='ecfg_legacy'
+ process.env.QUICK_CALL_EDGE_TOKEN='test'
+ const old={...booking,createdMs:mode.since-1000}
+ const plan={cutover:mode.since,eventType:'type',previousFirst:'Alex',pending:[old,{...old,phone:'+12025550108',uri:'other'}]}
+ const blob=sealEnvelope(getPublicKey(),'legacy-questions',plan)
+ t.mock.method(globalThis,'fetch',async()=>Response.json(blob))
+ const input={type:'message.received',id:'ACincoming',pn:MAIN}
+ const setup=()=> {
+   const a=fake()
+   a.mainBooking=async()=>old
+   a.mainInbox=async()=>({pn:MAIN,userId:'USowner',number:'+12025550101'})
+   a.mainHistory=async()=>true
+   a.eligible=async()=>true
+   a.q.get=async()=>({id:input.id,from:old.phone,to:['+12025550101'],phoneNumberId:MAIN,direction:'incoming',createdAt:new Date().toISOString()})
+   return a
+ }
+ for(const change of [a=>a.mode={...mode,replies:false},a=>a.eligible=async()=>false,
+   a=>a.data.set('cancel:'+uri,true),a=>a.mainHistory=async()=>false,
+   a=>a.mainBooking=async()=>({...old,host:'other'}),
+   a=>a.mainInbox=async()=>null,a=>a.mode={...mode,since:now},
+   a=>{const get=a.q.get;a.q.get=async()=>({...await get(),from:'+12025550109'})},
+   a=>{const get=a.q.get;a.q.get=async()=>({...await get(),createdAt:new Date(mode.since-1000).toISOString()})}]){
+   const a=setup(); change(a);await dispatch(input,a);assert.equal(a.writes.length,0)
+ }
+ const a=setup()
+ await Promise.all([dispatch(input,a),dispatch(input,a)])
+ assert.equal(a.writes.length,1)
+ assert.equal(a.writes[0].from,MAIN)
+ assert.ok(a.writes[0].content.startsWith('Perfect!!'))
 })

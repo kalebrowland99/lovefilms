@@ -1,7 +1,7 @@
 import './fixtures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveBooking } from '../lib/quick-call/booking.mjs';
+import { resolveBooking, resolveLegacyBooking } from '../lib/quick-call/booking.mjs';
 import { ORG, EVENT, URL_BOOK, HOSTS } from '../lib/quick-call/config.mjs';
 
 const now = Date.parse('2027-01-03T14:00:00Z');
@@ -142,4 +142,53 @@ test('unrelated meetings, canceled bookings and a shared date alone are not dupl
   f.history.set('zoe@example.test', [{ ...f.other, status: 'canceled' }, f.scheduled]);
   f.second.questions_and_answers = [{ question: 'Wedding Date', answer: '9/22/27' }];
   assert.ok(await resolveBooking(f.c, uri, now));
+});
+
+function legacy() {
+  const f = fixture();
+  const owner = { uri: 'https://api.calendly.com/users/owner', current_organization: ORG, email: 'owner@example.test' };
+  const expected = f.other.event_type;
+  Object.assign(f.scheduled, {
+    name: 'Old Quick Call', event_type: expected, event_guests: [],
+    event_memberships: [{ user: owner.uri, user_email: owner.email }],
+    location: { type: 'outbound_call', location: '+1 615-555-0109' },
+  });
+  f.lead.text_reminder_number = null;
+  const get = f.c.get;
+  f.c.get = async path => path === '/users/me' ? owner : get(path);
+  return { ...f, owner, expected };
+}
+
+test('existing solo booking resolves from the outbound call location with or without an additional phone', async () => {
+  const f = legacy();
+  const result = await resolveLegacyBooking(f.c, uri, f.expected, now);
+  assert.deepEqual(result, {
+    uri, event, host: f.owner.uri, first: 'Zoë', fullName: 'Zoë Example', guestEmails: [],
+    phone: '+16155550109', email: 'zoe@example.test', ownerEmail: f.owner.email,
+    startMs: Date.parse(f.scheduled.start_time), createdMs: Date.parse(f.lead.created_at),
+  });
+  f.lead.questions_and_answers.shift();
+  assert.deepEqual(await resolveLegacyBooking(f.c, uri, f.expected, now), result);
+  assert.equal(await resolveBooking(f.c, uri, now), null);
+});
+
+test('solo path rejects incorrect identity, conflicts, duplicate history and changed or rescheduled calls', async () => {
+  for (const change of [
+    f => f.owner.email = 'another@example.test', f => f.owner.uri = hosts[1],
+    f => f.owner.current_organization = 'wrong', f => f.expected = EVENT,
+    f => f.scheduled.event_type = EVENT, f => f.scheduled.name = 'Other meeting',
+    f => f.scheduled.event_guests.push({ email: 'other@example.test' }),
+    f => f.scheduled.event_memberships.push(f.scheduled.event_memberships[0]),
+    f => f.scheduled.invitees_counter.active = 2, f => f.scheduled.status = 'canceled',
+    f => f.lead.old_invitee = 'original', f => f.lead.status = 'canceled',
+    f => f.scheduled.location.type = 'custom', f => f.scheduled.location.location = '',
+    f => f.lead.text_reminder_number = '+16155550199',
+    f => f.lead.questions_and_answers[0].answer = '+16155550100',
+    f => f.history.set('zoe@example.test', [f.other]),
+    f => { f.lead.questions_and_answers.shift(); f.other.location = f.scheduled.location; },
+  ]) {
+    const f = legacy();
+    change(f);
+    assert.equal(await resolveLegacyBooking(f.c, uri, f.expected, now), null, String(change));
+  }
 });
