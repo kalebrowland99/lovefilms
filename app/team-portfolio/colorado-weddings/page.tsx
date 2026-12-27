@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import { portfolioByCode } from '@/lib/vendor-portfolios';
+import { GALLERIES } from '@/lib/galleries';
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: 'Colorado-area Wedding Portfolio | The Love Team',
@@ -12,7 +14,20 @@ export const metadata: Metadata = {
 const collections = [
   { code: 'boulder-photo-1', title: 'Boulder area', order: [9, 5, 1, 3, 4, 6, 7, 8, 10, 11, 12, 2] },
   { code: 'colorado-springs-photo-1', title: 'Colorado Springs area', order: [3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] },
+  { code: 'aspen-vail-photo-1', title: 'Aspen & Vail area', order: [3, 9, 11, 12] },
+  { code: 'denver-photo-1', title: 'Denver area', order: [7, 8, 9, 10, 11, 12, 3, 5] },
 ];
+
+const additionalGalleries = [
+  { slug: 'noelle-and-grant', title: 'After dark' },
+  { slug: 'sienna-and-callum', title: 'Open sky' },
+];
+
+function GalleryGrid({ photos, label, offset = 0 }: { photos: string[]; label: string; offset?: number }) {
+  return <div className="co-grid">{photos.map((src, i) => <a key={src} href={src} target="_blank" rel="noopener noreferrer" aria-label={`${label}, view photo ${i + offset + 1} in full size`}>
+    <Image src={src} alt={`${label}, photograph ${i + offset + 1}`} width={1600} height={2400} sizes="(max-width: 700px) 50vw, (max-width: 1280px) 33vw, 420px" loading="lazy" />
+  </a>)}</div>;
+}
 
 const films = [
   { name: 'Nelly & Jeremiah', id: '1X3-8OmVdMGG-AAzVnapd2IhE8lokXFeB' },
@@ -47,8 +62,19 @@ export default function ColoradoWeddingPortfolio() {
         .co-grid img { width:100%; height:auto; display:block; transition:opacity .2s ease; }
         .co-grid a:hover img { opacity:.87; }
         .co-films { border-top:1px solid #dedbd3; }
-        .co-film-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-        .co-film-grid iframe { aspect-ratio:16/9; width:100%; display:block; border:0; background:#191916; }
+        .co-film-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:40px; max-width:1000px; margin:0 auto; }
+        .co-film-grid article { min-width:0; }
+        .co-player { position:relative; width:100%; aspect-ratio:16/9; background:#000; overflow:hidden; isolation:isolate; }
+        .co-player iframe { position:absolute; inset:0; display:block; width:100%; height:100%; max-width:none; max-height:none; border:0; background:#000; }
+        .co-view-film { display:inline-block; font-size:12px; line-height:1.4; color:#39382f; text-decoration:underline; text-underline-offset:4px; margin-top:13px; padding:9px 0; }
+        .co-extra { border-top:1px solid #dedbd3; }
+        .co-collection .co-count { color:#626056; font-size:13px; margin:0 0 14px; }
+        .co-expand { margin:12px 0 0; }
+        .co-expand summary { width:fit-content; font-size:12px; cursor:pointer; padding:12px 18px; border:1px solid #aaa59a; margin:0 auto 18px; color:#303026; }
+        .co-expand .co-close-copy { display:none; }
+        .co-expand[open] .co-close-copy { display:inline; }
+        .co-expand[open] .co-open-copy { display:none; }
+        .co-grid img { aspect-ratio:auto; }
         .co-film-grid h3 { font-size:27px; margin:13px 0 4px; }
         .co-film-grid p { margin:0; color:#626056; font-size:12px; }
         .co-footer { border-top:1px solid #dedbd3; text-align:center; padding:38px 24px 48px; color:#626056; font-size:13px; line-height:1.7; }
@@ -64,7 +90,10 @@ export default function ColoradoWeddingPortfolio() {
           .co-collection h3 { font-size:27px; margin-bottom:10px; }
           .co-film-grid { grid-template-columns:1fr; gap:28px; }
           .co-heading { padding:0 8px; margin-bottom:25px; }
-          .co-nav { gap:24px; padding:14px 4px; }
+          .co-nav { gap:14px; padding:14px 4px; }
+          .co-nav a { font-size:10px; letter-spacing:.07em; }
+          .co-film-grid { gap:32px; }
+          .co-player { min-height:0; }
         }
         @media(prefers-reduced-motion:reduce) { .co-grid img { transition:none; } }
       `}</style>
@@ -74,7 +103,8 @@ export default function ColoradoWeddingPortfolio() {
         <div><p>Colorado-area wedding portfolio</p><h1>Wedding photography &amp; films</h1></div>
       </section>
       <nav className="co-nav" aria-label="Portfolio sections">
-        <a href="#photography">Photography</a>
+        <a href="#photography">Colorado photos</a>
+        <a href="#galleries">Wedding galleries</a>
         <a href="#films">Wedding films</a>
       </nav>
       <main>
@@ -104,10 +134,33 @@ export default function ColoradoWeddingPortfolio() {
           </div>
           <div className="co-film-grid">
             {films.map((film) => <article key={film.id}>
-              <iframe loading="lazy" title={`${film.name} wedding highlight film`} src={`https://drive.google.com/file/d/${film.id}/preview`} allow="autoplay; fullscreen" allowFullScreen referrerPolicy="no-referrer" />
+              <div className="co-player"><iframe width="960" height="540" loading="lazy" title={`${film.name} wedding highlight film`} src={`https://drive.google.com/file/d/${film.id}/preview`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="no-referrer" /></div>
               <h3>{film.name}</h3><p>Complete highlight film</p>
+              <a className="co-view-film" href={`https://drive.google.com/file/d/${film.id}/view`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${film.name} in a full-size video player`}>Open full-size film</a>
             </article>)}
           </div>
+        </section>
+        <section id="galleries" className="co-section co-extra">
+          <div className="co-heading">
+            <h2>More wedding galleries</h2>
+            <p>Browse two larger wedding photography collections from The Love Team&apos;s existing portfolio.</p>
+          </div>
+          {additionalGalleries.map((entry) => {
+            const gallery = GALLERIES.find((item) => item.slug === entry.slug);
+            if (!gallery) return null;
+            const ordered = [gallery.cover, ...gallery.photos.filter((src) => src !== gallery.cover)];
+            const preview = ordered.slice(0, 12);
+            const remaining = ordered.slice(12);
+            return <section key={gallery.slug} className="co-collection">
+              <h3>{entry.title}</h3>
+              <p className="co-count">{ordered.length} photographs</p>
+              <GalleryGrid photos={preview} label={entry.title} />
+              {remaining.length > 0 && <details className="co-expand">
+                <summary><span className="co-open-copy">View all {ordered.length} photos</span><span className="co-close-copy">Show fewer photos</span></summary>
+                <GalleryGrid photos={remaining} label={entry.title} offset={preview.length} />
+              </details>}
+            </section>;
+          })}
         </section>
       </main>
       <footer className="co-footer">
