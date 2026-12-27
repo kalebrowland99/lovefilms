@@ -260,3 +260,19 @@ test('when no separate suppression route exists, require carrier approval and a 
   status=503
   await assert.rejects(screen(q,booking,inbox,'intro'))
 })
+test('a split reply is classified in order only for the newest inbound id and same identity question',async()=>{
+  const {rows,q,intro,question,answer}=fake()
+  rows.outgoing=[intro,question]
+  const hi={...answer,text:'Hi',id:'AChi',createdAt:new Date(Date.parse(answer.createdAt)-500).toISOString()}
+  const yes={...answer,text:'You got her'}
+  rows.incoming=[yes,hi]
+  let calls=0
+  const decide=async (value,first)=>{calls++;return first==='Avery'&&value==='Hi\nYou got her'}
+  assert.equal(await screen(q,booking,inbox,'reply',hi.id,decide),false)
+  assert.equal(await screen(q,booking,inbox,'reply',yes.id,decide),true)
+  rows.incoming=[yes,{...hi,text:'STOP'}]
+  assert.equal(await screen(q,booking,inbox,'reply',yes.id,decide),false)
+  rows.incoming=[yes,{...hi,phoneNumberId:MAIN}]
+  assert.equal(await screen(q,booking,inbox,'reply',yes.id,decide),false)
+  assert.equal(calls,1)
+})
