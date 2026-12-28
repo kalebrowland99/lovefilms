@@ -39,9 +39,11 @@ export function BonusCountdown({ deadlineISO, hostFirstName }: BonusCountdownPro
 
   return (
     <div className="mt-6">
-      <p className="font-serif text-2xl md:text-3xl leading-snug text-[#070707]/85">
-        {hours} {hours === 1 ? 'hour' : 'hours'} {minutes} min {seconds}{' '}
-        {seconds === 1 ? 'second' : 'seconds'} left
+      <p style={{ fontFamily: 'Roboto, system-ui, Arial, sans-serif' }} className="text-4xl md:text-6xl font-normal tabular-nums leading-tight">
+        <span aria-label={`${hours} hours ${minutes} minutes ${seconds} seconds left`}>
+          {[hours, minutes, seconds].map(value => String(value).padStart(2, '0')).join(':')}
+        </span>
+        <span className="block mt-2 text-sm tracking-wide">Hours · Minutes · Seconds</span>
       </p>
     </div>
   );

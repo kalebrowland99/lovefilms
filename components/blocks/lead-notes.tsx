@@ -65,9 +65,6 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
             <h1 className="mt-5 font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.05]">
               {notes.coupleTitle}
             </h1>
-            <p className="mt-8 mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-[#070707]/75">
-              {notes.heroLine}
-            </p>
           </div>
         </section>
 
@@ -100,29 +97,24 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               <p className="mt-6 text-sm tracking-wide text-[#070707]/50">
                 {notes.photoCredit}
               </p>
-              {notes.inspoMention && (
                 <div className="mt-8 border-t border-[#070707]/10 pt-6">
                   <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
-                    Potential inspo?
+                    Wedding inspiration
                   </p>
-                  <p className="mt-2 text-base md:text-lg leading-relaxed text-[#070707]/85">
+                  {notes.inspoMention && <p className="mt-2 text-base md:text-lg leading-relaxed text-[#070707]/85">
                     You mentioned on the call: {notes.inspoMention}.
-                  </p>
-                  {notes.inspoYoutubeId && (
+                  </p>}
+
                     <div className="mt-5">
-                      <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
-                        Film
-                      </p>
                       <div className="mt-3">
                         <YoutubePreview
-                          videoId={notes.inspoYoutubeId}
-                          title="Wedding film inspiration — Super 8"
+                          videoId={notes.inspoYoutubeId && notes.inspoYoutubeId !== VINTAGE_EDIT_VIDEO_ID ? notes.inspoYoutubeId : 'NXG7Rq5cIrQ'}
+                          title="Wedding film inspiration"
                         />
                       </div>
                     </div>
-                  )}
+
                 </div>
-              )}
             </article>
             <article className="border border-[#070707]/15 bg-white/40 p-8 md:p-12">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
@@ -168,11 +160,11 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               .
             </p>
           </div>
-          <div className="mx-auto max-w-4xl mt-12">
-            <YoutubePreview
-              videoId={VINTAGE_EDIT_VIDEO_ID}
-              title="Super 8 vintage film preview — The Love Team"
-            />
+          <div className="mt-6 text-center">
+            <a href={`https://www.youtube.com/watch?v=${VINTAGE_EDIT_VIDEO_ID}`}
+              target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              Watch our Super 8 film on YouTube
+            </a>
           </div>
         </section>
 
@@ -247,18 +239,14 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
             <div className="text-center">
               <Eyebrow>Portfolios</Eyebrow>
               <h2 className="mt-5 font-serif text-3xl md:text-5xl leading-tight">
-                More work from your potential photographer and videographer near{' '}
+                More work from our team near{' '}
                 {notes.areaLabel}
               </h2>
-              <p className="mt-6 mx-auto max-w-2xl text-lg leading-relaxed text-[#070707]/75">
-                Real weddings shot by your local team, the photographers and
-                videographers who will be there on your day.
-              </p>
             </div>
             <div className="mt-12 space-y-14">
               {areaPortfolio && (
                 <PortfolioEmbed
-                  label={areaPortfolio.label}
+                  label="Our local team"
                   images={areaPortfolio.images}
                   film={areaPortfolio.film}
                   poster={areaPortfolio.poster}
@@ -271,7 +259,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
                     thumb={film.thumb}
                     title={`${film.couple} wedding film — The Love Team`}
                   />
-                  <p className="mt-4 text-center font-serif text-2xl">{film.couple}</p>
+                  <p className="mt-4 text-center font-serif text-2xl">{film.couple.replace(/\bteam\s*#?\d+\b/gi, 'Our team')}</p>
                   <p className="mt-1 text-center text-sm md:text-base tracking-wide text-[#070707]/50">
                     {film.note}
                   </p>
