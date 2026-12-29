@@ -59,17 +59,17 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
 
       <main className="bg-[#f9f9f5] text-[#070707]">
         {/* Hero */}
-        <section className="px-4 md:px-8 lg:px-10 pt-16 pb-10 md:pt-24 md:pb-14">
+        <section className="px-4 md:px-8 lg:px-10 pt-12 pb-8 md:pt-16 md:pb-10">
           <div className="mx-auto max-w-4xl text-center">
             <Eyebrow>Your call notes · with {notes.hostFirstName} · {notes.callDateLabel}</Eyebrow>
-            <h1 className="mt-5 font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.05]">
+            <h1 className="mt-4 text-balance break-words font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.05]">
               {notes.coupleTitle}
             </h1>
           </div>
         </section>
 
         {/* Bonuses + countdown + Super 8 link */}
-        <section className="px-4 md:px-8 lg:px-10 pb-16 md:pb-20">
+        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="font-serif text-3xl md:text-5xl leading-tight">
               Your 48-hour bonuses
@@ -78,17 +78,15 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               deadlineISO={notes.bonusDeadlineISO}
               hostFirstName={notes.hostFirstName}
             />
-            <p className="mt-8 mx-auto max-w-2xl text-base md:text-lg leading-relaxed text-[#070707]/80">
-              {notes.bonuses
-                .map((b, i) =>
-                  i === 0 ? b : b.charAt(0).toLowerCase() + b.slice(1),
-                )
-                .join(', ')
-                .replace(/, ([^,]*)$/, ', and $1')}
-              .
-            </p>
+            <ul className="mt-6 mx-auto flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-base md:text-lg leading-relaxed text-[#070707]/80">
+              {notes.bonuses.map((bonus, i) => (
+                <li key={i} className={`w-full text-balance ${notes.bonuses.length >= 3 ? 'md:w-[calc(33.333%_-_1rem)]' : notes.bonuses.length === 2 ? 'md:w-[calc(50%_-_0.75rem)]' : ''}`}>
+                  {bonus}
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="mt-6 text-center">
+          <div className="mt-3 text-center">
             <a href={`https://www.youtube.com/watch?v=${VINTAGE_EDIT_VIDEO_ID}`}
               target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
               Watch our Super 8 film on YouTube
@@ -97,9 +95,9 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
         </section>
 
         {/* Your day + your package */}
-        <section className="px-4 md:px-8 lg:px-10 pb-16 md:pb-20">
+        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
           <div className="mx-auto max-w-5xl grid md:grid-cols-2 gap-6 md:gap-8">
-            <article className="border border-[#070707]/15 bg-white/40 p-8 md:p-12">
+            <article className="border border-[#070707]/15 bg-white/40 p-6 md:p-12">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
                 01 · your day
               </p>
@@ -144,7 +142,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
 
                 </div>
             </article>
-            <article className="border border-[#070707]/15 bg-white/40 p-8 md:p-12">
+            <article className="border border-[#070707]/15 bg-white/40 p-6 md:p-12">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
                 02 · your package
               </p>
@@ -169,9 +167,9 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
         </section>
 
         {/* Fixed Q&A */}
-        <section className="px-4 md:px-8 lg:px-10 pb-16 md:pb-20">
+        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
           <div className="mx-auto max-w-4xl">
-            <article className="border border-[#070707]/15 bg-white/40 p-8 md:p-12">
+            <article className="border border-[#070707]/15 bg-white/40 p-6 md:p-12">
               <h3 className="font-serif text-2xl md:text-3xl leading-snug text-center">
                 Can we see our photographer and videographer before the wedding?
               </h3>
@@ -190,7 +188,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
                 needs.
               </p>
             </article>
-            <article className="mt-6 md:mt-8 border border-[#070707]/15 bg-white/40 p-8 md:p-12">
+            <article className="mt-6 md:mt-8 border border-[#070707]/15 bg-white/40 p-6 md:p-12">
               <h3 className="font-serif text-2xl md:text-3xl leading-snug text-center">
                 Can we split our payments up to 24 months?
               </h3>
@@ -207,7 +205,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
         </section>
 
         {/* Google reviews */}
-        <section className="px-4 md:px-8 lg:px-10 pb-16 md:pb-20">
+        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
           <div className="mx-auto max-w-4xl text-center">
             <Eyebrow>Google reviews</Eyebrow>
             <p className="mt-6 font-serif text-6xl md:text-7xl leading-none">5.0</p>
@@ -234,7 +232,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
         </section>
 
         {/* Portfolios: films, each with photos spread underneath */}
-        <section className="px-4 md:px-8 lg:px-10 pb-16 md:pb-20">
+        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
           <div className="mx-auto max-w-4xl">
             <div className="text-center">
               <Eyebrow>Portfolios</Eyebrow>
@@ -243,7 +241,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
                 {notes.areaLabel}
               </h2>
             </div>
-            <div className="mt-12 space-y-14">
+            <div className="mt-8 space-y-12">
               {areaPortfolio && (
                 <PortfolioEmbed
                   label="Our local team"
@@ -271,7 +269,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
 
         {/* Close */}
         <section className="px-4 md:px-8 lg:px-10 pb-20 md:pb-28">
-          <div className="mx-auto max-w-4xl border border-[#070707]/15 bg-white/40 p-8 md:p-12 text-center">
+          <div className="mx-auto max-w-4xl border border-[#070707]/15 bg-white/40 p-6 md:p-12 text-center">
             <h2 className="font-serif text-3xl md:text-4xl leading-tight">
               Ready to lock in your date?
             </h2>
