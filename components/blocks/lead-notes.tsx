@@ -59,10 +59,10 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
 
       <main className="bg-[#f9f9f5] text-[#070707]">
         {/* Hero */}
-        <section className="px-4 md:px-8 lg:px-10 pt-12 pb-8 md:pt-16 md:pb-10">
+        <section className="px-4 md:px-8 lg:px-10 pt-12 pb-6 md:pt-16 md:pb-8">
           <div className="mx-auto max-w-4xl text-center">
             <Eyebrow>Your call notes · with {notes.hostFirstName} · {notes.callDateLabel}</Eyebrow>
-            <h1 className="mt-4 text-balance break-words font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.05]">
+            <h1 className="mt-2 text-balance break-words font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.05]">
               {notes.coupleTitle}
             </h1>
           </div>
@@ -70,7 +70,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
 
         {/* Bonuses + countdown + Super 8 link */}
         <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-4xl text-center [&>[role=timer]]:mt-3 [&>[role=timer]_span.block.mt-2]:mt-1">
             <h2 className="font-serif text-3xl md:text-5xl leading-tight">
               Your 48-hour bonuses
             </h2>
@@ -78,7 +78,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               deadlineISO={notes.bonusDeadlineISO}
               hostFirstName={notes.hostFirstName}
             />
-            <ul className="mt-6 mx-auto flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-base md:text-lg leading-relaxed text-[#070707]/80">
+            <ul className="mt-3 mx-auto flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-1 text-base md:text-lg leading-relaxed text-[#070707]/80">
               {notes.bonuses.map((bonus, i) => (
                 <li key={i} className={`w-full text-balance ${notes.bonuses.length >= 3 ? 'md:w-[calc(33.333%_-_1rem)]' : notes.bonuses.length === 2 ? 'md:w-[calc(50%_-_0.75rem)]' : ''}`}>
                   {bonus}
@@ -86,7 +86,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               ))}
             </ul>
           </div>
-          <div className="mt-3 text-center">
+          <div className="mt-2 text-center">
             <a href={`https://www.youtube.com/watch?v=${VINTAGE_EDIT_VIDEO_ID}`}
               target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
               Watch our Super 8 film on YouTube
@@ -101,10 +101,10 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
                 01 · your day
               </p>
-              <h2 className="mt-4 font-serif text-3xl md:text-4xl leading-tight">
+              <h2 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">
                 What we talked through
               </h2>
-              <dl className="mt-6 space-y-4">
+              <dl className="mt-4 space-y-3">
                 {notes.dayFacts.map((f) => (
                   <div key={f.label}>
                     <dt className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
@@ -146,13 +146,13 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
                 02 · your package
               </p>
-              <h2 className="mt-4 font-serif text-3xl md:text-4xl leading-tight">
+              <h2 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">
                 {notes.packageName}
               </h2>
-              <p className="mt-5 text-base md:text-lg leading-relaxed text-[#070707]/75">
+              <p className="mt-3 text-base md:text-lg leading-relaxed text-[#070707]/75">
                 {notes.packageIntro}
               </p>
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-3 space-y-2">
                 {notes.packageFacts.map((fact) => (
                   <li
                     key={fact}
@@ -173,12 +173,12 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               <h3 className="font-serif text-2xl md:text-3xl leading-snug text-center">
                 Can we see our photographer and videographer before the wedding?
               </h3>
-              <p className="mt-6 text-base md:text-lg leading-relaxed text-[#070707]/80">
+              <p className="mt-3 text-base md:text-lg leading-relaxed text-[#070707]/80">
                 Yes! We&rsquo;ll all hop on a call with your photographer and
                 videographer so you can meet them properly once the deposit is
                 made!
               </p>
-              <p className="mt-5 text-base md:text-lg leading-relaxed text-[#070707]/80">
+              <p className="mt-3 text-base md:text-lg leading-relaxed text-[#070707]/80">
                 Our goal is to be your{' '}
                 <em className="italic">personal friend</em> through all of
                 this, the people you can actually text, who know your names,
@@ -192,7 +192,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               <h3 className="font-serif text-2xl md:text-3xl leading-snug text-center">
                 Can we split our payments up to 24 months?
               </h3>
-              <p className="mt-6 text-base md:text-lg leading-relaxed text-[#070707]/80">
+              <p className="mt-3 text-base md:text-lg leading-relaxed text-[#070707]/80">
                 Yes! When you check out with your payment link, Klarna and
                 Afterpay are both options, so you can split your package into
                 smaller payments instead of paying it all at once. Pay in 4
@@ -209,10 +209,10 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
           <div className="mx-auto max-w-4xl text-center">
             <Eyebrow>Google reviews</Eyebrow>
             <p className="mt-6 font-serif text-6xl md:text-7xl leading-none">5.0</p>
-            <p className="mt-3 text-2xl tracking-[0.3em] text-[#070707]" aria-label="5 out of 5 stars">
+            <p className="mt-1 text-2xl tracking-[0.3em] text-[#070707]" aria-label="5 out of 5 stars">
               ★★★★★
             </p>
-            <blockquote className="mt-8 mx-auto max-w-2xl font-serif text-2xl md:text-3xl leading-snug">
+            <blockquote className="mt-4 mx-auto max-w-2xl font-serif text-2xl md:text-3xl leading-snug">
               &ldquo;{GOOGLE_REVIEW_QUOTE.text}&rdquo;
             </blockquote>
             <p className="mt-4 text-sm md:text-base tracking-wide text-[#070707]/50">
@@ -236,7 +236,7 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
           <div className="mx-auto max-w-4xl">
             <div className="text-center">
               <Eyebrow>Portfolios</Eyebrow>
-              <h2 className="mt-5 font-serif text-3xl md:text-5xl leading-tight">
+              <h2 className="mt-2 font-serif text-3xl md:text-5xl leading-tight">
                 More work from our team near{' '}
                 {notes.areaLabel}
               </h2>
