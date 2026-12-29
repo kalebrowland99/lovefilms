@@ -46,6 +46,26 @@ function PhotoStrip({ photos, cols }: { photos: string[]; cols: 2 | 3 }) {
   );
 }
 
+function NotesSection({ title, children, initiallyOpen = false }: {
+  title: React.ReactNode;
+  children: React.ReactNode;
+  initiallyOpen?: boolean;
+}) {
+  return (
+    <details open={initiallyOpen} className="group border-b border-black/15">
+      <summary className="flex cursor-pointer list-none items-center gap-3 py-4 font-serif text-xl leading-snug md:text-2xl [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1 break-words">{title}</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" className="shrink-0 group-open:rotate-180">
+          <path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </summary>
+      <div className="pb-5 [&>*:first-child]:mt-0">
+        {children}
+      </div>
+    </details>
+  );
+}
+
 export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
   const hasReception = notes.dayFacts.some((f) => f.label === 'Reception');
   const areaPortfolio = notes.areaPortfolioCode
@@ -68,12 +88,9 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
           </div>
         </section>
 
-        {/* Bonuses + countdown + Super 8 link */}
-        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
+        <div className="mx-auto max-w-4xl px-5 pb-8 md:px-8">
+          <NotesSection title={<>Your 48-hour bonuses</>} initiallyOpen>
           <div className="mx-auto max-w-4xl text-center [&>[role=timer]]:mt-3 [&>[role=timer]_span.block.mt-2]:mt-1">
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight">
-              Your 48-hour bonuses
-            </h2>
             <BonusCountdown
               deadlineISO={notes.bonusDeadlineISO}
               hostFirstName={notes.hostFirstName}
@@ -92,18 +109,8 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               Watch our Super 8 film on YouTube
             </a>
           </div>
-        </section>
-
-        {/* Your day + your package */}
-        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
-          <div className="mx-auto max-w-5xl grid md:grid-cols-2 gap-6 md:gap-8">
-            <article className="border border-[#070707]/15 bg-white/40 p-6 md:p-12">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
-                01 · your day
-              </p>
-              <h2 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">
-                What we talked through
-              </h2>
+          </NotesSection>
+          <NotesSection title={<>What we talked through</>}>
               <dl className="mt-4 space-y-3">
                 {notes.dayFacts.map((f) => (
                   <div key={f.label}>
@@ -123,32 +130,8 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
               <p className="mt-6 text-sm tracking-wide text-[#070707]/50">
                 {notes.photoCredit}
               </p>
-                <div className="mt-8 border-t border-[#070707]/10 pt-6">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
-                    Wedding inspiration
-                  </p>
-                  {notes.inspoMention && <p className="mt-2 text-base md:text-lg leading-relaxed text-[#070707]/85">
-                    You mentioned on the call: {notes.inspoMention}.
-                  </p>}
-
-                    <div className="mt-5">
-                      <div className="mt-3">
-                        <YoutubePreview
-                          videoId={notes.inspoYoutubeId && notes.inspoYoutubeId !== VINTAGE_EDIT_VIDEO_ID ? notes.inspoYoutubeId : 'NXG7Rq5cIrQ'}
-                          title="Wedding film inspiration"
-                        />
-                      </div>
-                    </div>
-
-                </div>
-            </article>
-            <article className="border border-[#070707]/15 bg-white/40 p-6 md:p-12">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#070707]/50">
-                02 · your package
-              </p>
-              <h2 className="mt-2 font-serif text-3xl md:text-4xl leading-tight">
-                {notes.packageName}
-              </h2>
+          </NotesSection>
+          <NotesSection title={<>Your package · {notes.packageName}</>}>
               <p className="mt-3 text-base md:text-lg leading-relaxed text-[#070707]/75">
                 {notes.packageIntro}
               </p>
@@ -162,17 +145,22 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
                   </li>
                 ))}
               </ul>
-            </article>
-          </div>
-        </section>
+          </NotesSection>
+          <NotesSection title={<>Wedding inspiration</>}>
+                  {notes.inspoMention && <p className="mt-2 text-base md:text-lg leading-relaxed text-[#070707]/85">
+                    You mentioned on the call: {notes.inspoMention}.
+                  </p>}
 
-        {/* Fixed Q&A */}
-        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
-          <div className="mx-auto max-w-4xl">
-            <article className="border border-[#070707]/15 bg-white/40 p-6 md:p-12">
-              <h3 className="font-serif text-2xl md:text-3xl leading-snug text-center">
-                Can we see our photographer and videographer before the wedding?
-              </h3>
+                    <div className="mt-5">
+                      <div className="mt-3">
+                        <YoutubePreview
+                          videoId={notes.inspoYoutubeId && notes.inspoYoutubeId !== VINTAGE_EDIT_VIDEO_ID ? notes.inspoYoutubeId : 'NXG7Rq5cIrQ'}
+                          title="Wedding film inspiration"
+                        />
+                      </div>
+                    </div>
+          </NotesSection>
+          <NotesSection title={<>Can we see our photographer and videographer before the wedding?</>}>
               <p className="mt-3 text-base md:text-lg leading-relaxed text-[#070707]/80">
                 Yes! We&rsquo;ll all hop on a call with your photographer and
                 videographer so you can meet them properly once the deposit is
@@ -187,11 +175,8 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
                 flexible, and we&rsquo;ll always find a way to meet your
                 needs.
               </p>
-            </article>
-            <article className="mt-6 md:mt-8 border border-[#070707]/15 bg-white/40 p-6 md:p-12">
-              <h3 className="font-serif text-2xl md:text-3xl leading-snug text-center">
-                Can we split our payments up to 24 months?
-              </h3>
+          </NotesSection>
+          <NotesSection title={<>Can we split our payments up to 24 months?</>}>
               <p className="mt-3 text-base md:text-lg leading-relaxed text-[#070707]/80">
                 Yes! When you check out with your payment link, Klarna and
                 Afterpay are both options, so you can split your package into
@@ -200,10 +185,40 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
                 exact terms depend on what you qualify for, and you will see
                 them at checkout before you confirm anything, no surprises.
               </p>
-            </article>
-          </div>
-        </section>
-
+          </NotesSection>
+          <NotesSection title={<>More work from our team near {notes.areaLabel}</>}>
+            <div className="mt-8 space-y-12">
+              {areaPortfolio && (
+                <PortfolioEmbed
+                  label="Our local team"
+                  images={areaPortfolio.images}
+                  film={areaPortfolio.film}
+                  poster={areaPortfolio.poster}
+                />
+              )}
+              {notes.films.map((film) => (
+                <div key={film.driveId}>
+                  <DriveFilm
+                    driveId={film.driveId}
+                    thumb={film.thumb}
+                    title={`${film.couple} wedding film — The Love Team`}
+                  />
+                  <p className="mt-4 text-center font-serif text-2xl">{film.couple.replace(/\bteam\s*#?\d+\b/gi, 'Our team')}</p>
+                  <p className="mt-1 text-center text-sm md:text-base tracking-wide text-[#070707]/50">
+                    {film.note}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </NotesSection>
+          <NotesSection title={<>Ready to lock in your date?</>}>
+            <p className="mt-5 mx-auto max-w-2xl text-base md:text-lg leading-relaxed text-[#070707]/75">
+              The $100 deposit reserves {notes.weddingDateLabel} for you and
+              holds your bonuses. Just reply to {notes.hostFirstName}&rsquo;s text
+              and she will send your deposit link right over.
+            </p>
+          </NotesSection>
+        </div>
         {/* Google reviews */}
         <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
           <div className="mx-auto max-w-4xl text-center">
@@ -231,55 +246,6 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
           </div>
         </section>
 
-        {/* Portfolios: films, each with photos spread underneath */}
-        <section className="px-4 md:px-8 lg:px-10 pb-12 md:pb-16">
-          <div className="mx-auto max-w-4xl">
-            <div className="text-center">
-              <Eyebrow>Portfolios</Eyebrow>
-              <h2 className="mt-2 font-serif text-3xl md:text-5xl leading-tight">
-                More work from our team near{' '}
-                {notes.areaLabel}
-              </h2>
-            </div>
-            <div className="mt-8 space-y-12">
-              {areaPortfolio && (
-                <PortfolioEmbed
-                  label="Our local team"
-                  images={areaPortfolio.images}
-                  film={areaPortfolio.film}
-                  poster={areaPortfolio.poster}
-                />
-              )}
-              {notes.films.map((film) => (
-                <div key={film.driveId}>
-                  <DriveFilm
-                    driveId={film.driveId}
-                    thumb={film.thumb}
-                    title={`${film.couple} wedding film — The Love Team`}
-                  />
-                  <p className="mt-4 text-center font-serif text-2xl">{film.couple.replace(/\bteam\s*#?\d+\b/gi, 'Our team')}</p>
-                  <p className="mt-1 text-center text-sm md:text-base tracking-wide text-[#070707]/50">
-                    {film.note}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Close */}
-        <section className="px-4 md:px-8 lg:px-10 pb-20 md:pb-28">
-          <div className="mx-auto max-w-4xl border border-[#070707]/15 bg-white/40 p-6 md:p-12 text-center">
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight">
-              Ready to lock in your date?
-            </h2>
-            <p className="mt-5 mx-auto max-w-2xl text-base md:text-lg leading-relaxed text-[#070707]/75">
-              The $100 deposit reserves {notes.weddingDateLabel} for you and
-              holds your bonuses. Just reply to {notes.hostFirstName}&rsquo;s text
-              and she will send your deposit link right over.
-            </p>
-          </div>
-        </section>
       </main>
 
       <Footer />
