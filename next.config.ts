@@ -27,11 +27,21 @@ const nextConfig: NextConfig = {
     '/api/retry-email': ['./public/**', './public/**/*'],
     '/api/test-email': ['./public/**', './public/**/*'],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [{
+        source: '/:first([a-z][a-z-]*)',
+        has: [{ type: 'query', key: 'key', value: '(?<token>[a-f0-9]{48})' }],
+        destination: '/notes-:token',
+      }],
+    };
+  },
   async headers() {
     return [
-      {
+      ...['/notes-:token([a-f0-9]{48})', '/:first([a-z][a-z-]*)'].map((source, index) => ({
+        source,
+        ...(index ? { has: [{ type: 'query' as const, key: 'key', value: '[a-f0-9]{48}' }] } : {}),
         // Keep private recap URLs and their contents out of analytics and session replay.
-        source: '/notes-:token([a-f0-9]{48})',
         headers: [
           { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet' },
           { key: 'Referrer-Policy', value: 'no-referrer' },
@@ -50,7 +60,7 @@ const nextConfig: NextConfig = {
             "frame-ancestors 'none'",
           ].join('; ') },
         ],
-      },
+      })),
       {
         // Anonymous vendor portfolios: never index, even if a crawler
         // ignores the page metadata or robots.txt.
