@@ -68,6 +68,34 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
           </div>
         </section>
 
+        {/* Bonuses + countdown + Super 8 link */}
+        <section className="px-4 md:px-8 lg:px-10 pb-16 md:pb-20">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="font-serif text-3xl md:text-5xl leading-tight">
+              Your 48-hour bonuses
+            </h2>
+            <BonusCountdown
+              deadlineISO={notes.bonusDeadlineISO}
+              hostFirstName={notes.hostFirstName}
+            />
+            <p className="mt-8 mx-auto max-w-2xl text-base md:text-lg leading-relaxed text-[#070707]/80">
+              {notes.bonuses
+                .map((b, i) =>
+                  i === 0 ? b : b.charAt(0).toLowerCase() + b.slice(1),
+                )
+                .join(', ')
+                .replace(/, ([^,]*)$/, ', and $1')}
+              .
+            </p>
+          </div>
+          <div className="mt-6 text-center">
+            <a href={`https://www.youtube.com/watch?v=${VINTAGE_EDIT_VIDEO_ID}`}
+              target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              Watch our Super 8 film on YouTube
+            </a>
+          </div>
+        </section>
+
         {/* Your day + your package */}
         <section className="px-4 md:px-8 lg:px-10 pb-16 md:pb-20">
           <div className="mx-auto max-w-5xl grid md:grid-cols-2 gap-6 md:gap-8">
@@ -137,34 +165,6 @@ export function LeadNotesPage({ notes }: { notes: LeadNotes }) {
                 ))}
               </ul>
             </article>
-          </div>
-        </section>
-
-        {/* Bonuses + countdown + vintage video */}
-        <section className="px-4 md:px-8 lg:px-10 pb-16 md:pb-20">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight">
-              Your 48-hour bonuses
-            </h2>
-            <BonusCountdown
-              deadlineISO={notes.bonusDeadlineISO}
-              hostFirstName={notes.hostFirstName}
-            />
-            <p className="mt-8 mx-auto max-w-2xl text-base md:text-lg leading-relaxed text-[#070707]/80">
-              {notes.bonuses
-                .map((b, i) =>
-                  i === 0 ? b : b.charAt(0).toLowerCase() + b.slice(1),
-                )
-                .join(', ')
-                .replace(/, ([^,]*)$/, ', and $1')}
-              .
-            </p>
-          </div>
-          <div className="mt-6 text-center">
-            <a href={`https://www.youtube.com/watch?v=${VINTAGE_EDIT_VIDEO_ID}`}
-              target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-              Watch our Super 8 film on YouTube
-            </a>
           </div>
         </section>
 
