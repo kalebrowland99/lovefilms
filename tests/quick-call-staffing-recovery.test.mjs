@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 process.env.QUICK_CALL_CONFIG=JSON.stringify({ORG:'https://api.calendly.com/organizations/example',EVENT:'https://api.calendly.com/event_types/example',HOSTS:{s:{email:'s@example.com'},p:{email:'p@example.com'}}});
-const {verifiedSalesHosts}=await import('../lib/quick-call/booking.mjs');
+const {verifiedSalesHosts,currentSalesHosts}=await import('../lib/quick-call/booking.mjs');
 const {eligibleRecovery,reconcileBookings}=await import('../lib/quick-call/recovery.mjs');
 const org='https://api.calendly.com/organizations/example';
 const hosts={s:{email:'s@example.com'},p:{email:'p@example.com'}};
@@ -34,4 +34,11 @@ test('recovery scan queues a separate work item only for a verified active booki
   const queued=[];const store={async enqueue(key,event){queued.push({key,event})}};
   assert.equal(await reconcileBookings(c,store,mode,now),1);
   assert.deepEqual(queued,[{key:'recovery:intro:'+i.uri,event:{type:'invitee.created',id:i.uri,recovery:true}}]);
+});
+
+test('restricted production token falls back to individually verified event membership',async()=>{
+  const c={async list(path){if(path==='/organization_memberships')throw Object.assign(Error('forbidden'),{status:403});if(path==='/event_type_memberships')return [{member:{uri:'s',email:'s@example.com',current_organization:org}},{member:{uri:'new',email:'new@example.com'}}];throw Error(path)}};
+  assert.deepEqual(await currentSalesHosts(c),['s']);
+  assert.deepEqual(await currentSalesHosts({async list(path){if(path==='/organization_memberships')return [];throw Error('must not bypass empty org roster')}}),[]);
+  await assert.rejects(currentSalesHosts({async list(){throw Object.assign(Error('offline'),{status:503})}}),{status:503});
 });
